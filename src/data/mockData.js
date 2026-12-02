@@ -1901,6 +1901,92 @@ collaborationPreferences: [
     canCreatePortfolio: true,
     publicAfterApproval: true
   }
+},
+{
+  id: "user-deepika-m",
+  name: "Deepika M",
+  stageName: "Deepika Mekaa",
+  isVerified: false,
+  headline: "Carnatic Vocalist & Violinist | Bengaluru",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796222873/deepika.jpg",
+  coverImage: null,
+  primaryRole: "Carnatic Vocalist & Violinist",
+  instruments: ["Vocals", "Violin"],
+  genres: ["Carnatic Classical", "Bhakti Sangeetha", "Devaranama"],
+  openToGigs: true,
+  gigTypes: ["Concerts", "Musical Collaborations"],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+  bio: "Deepika M is a Carnatic vocalist and violinist with a deep-rooted passion for classical music. Trained in both vocal and instrumental music, she enjoys exploring the beauty of ragas, their nuances and the expressive depth of compositions. With 17 years of vocal practice and 12 years of violin practice, her musical journey brings together two dimensions of Carnatic music. Tradition gives her music its foundation, while her own interpretation gives it its identity.",
+  audioTracks: [],
+  videos: [],
+  skills: [
+    { name: "Carnatic Vocal", endorsements: 0 },
+    { name: "Carnatic Violin", endorsements: 0 },
+    { name: "Raga Exploration", endorsements: 0 },
+    { name: "Bhakti Sangeetha", endorsements: 0 },
+    { name: "Devaranama", endorsements: 0 }
+  ],
+  gear: [],
+  experiences: [],
+  endorsements: [],
+  musicalIdentity: "My music is a reflection of my journey through two beautiful dimensions of Carnatic music: vocal and violin. Tradition gives me foundation, but my interpretation gives my music its identity.",
+  musicalTraining: {
+    yearsOfPractice: {
+      vocal: 17,
+      violin: 12
+    },
+    numberOfGurus: 3,
+    gurus: [
+      {
+        name: "Karnataka Kalashree Late Vid. D. V. Nagarajan",
+        style: "Carnatic"
+      },
+      {
+        name: "Vid. H. S. Sudhindra",
+        style: "Carnatic"
+      },
+      {
+        name: "Vid. Yashasvi Subbarao",
+        style: "Carnatic"
+      }
+    ],
+    institutions: [],
+    style: "Carnatic"
+  },
+  achievements: [
+    "B Grade Artist at All India Radio (AIR).",
+    "Recipient of the Sangeetha Nritya Academy Scholarship."
+  ],
+  notablePerformances: [
+    "Gayana Samaja, Bengaluru.",
+    "Indiranagar Sangeetha Sabha, Bengaluru.",
+    "Suswaralaya College of Music.",
+    "Balaji Sangeetha Vidyalaya.",
+    "Shruti Sindhura Academy of Music.",
+    "Performed at various other prestigious musical institutions."
+  ],
+  collaborationPreferences: [
+    "Open to musical collaborations and concerts."
+  ],
+  socialLinks: {
+    instagram: "https://www.instagram.com/deepika_mekaa",
+    youtube: null,
+    facebook: null,
+    other: []
+  },
+  contact: {
+    email: "Deepikameka030@gmail.com",
+    phone: "8217877227",
+    publicDetails: ["instagram", "email"]
+  },
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true
+  }
 }
 ];
 
