@@ -37,6 +37,10 @@ export function AppProvider({ children }) {
   });
 
   const [events, setEvents] = useState(INITIAL_EVENTS);
+  const [savedGigIds, setSavedGigIds] = useState(() => {
+    const saved = localStorage.getItem(`soundlink_saved_events_${localStorage.getItem('soundlink_current_user_v3') || 'user-arjun'}`);
+    return saved ? JSON.parse(saved) : [];
+  });
 
   const [conversations, setConversations] = useState(() => {
     const saved = localStorage.getItem('soundlink_conversations_v3');
@@ -112,6 +116,10 @@ export function AppProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('soundlink_gigs_v3', JSON.stringify(gigs));
   }, [gigs]);
+
+  useEffect(() => {
+    localStorage.setItem(`soundlink_saved_events_${currentUserId}`, JSON.stringify(savedGigIds));
+  }, [savedGigIds, currentUserId]);
 
   useEffect(() => {
     localStorage.setItem('soundlink_conversations_v3', JSON.stringify(conversations));
@@ -369,6 +377,10 @@ export function AppProvider({ children }) {
     showToast('Gig opportunity published successfully!');
   };
 
+  const toggleSavedEvent = (eventId) => {
+    setSavedGigIds(prev => prev.includes(eventId) ? prev.filter(id => id !== eventId) : [...prev, eventId]);
+  };
+
   // Apply to a gig
   const applyToGig = (gigId, applicationData) => {
     setGigs(prev => prev.map(g => {
@@ -492,6 +504,8 @@ export function AppProvider({ children }) {
         posts,
         gigs,
         events,
+        savedGigIds,
+        toggleSavedEvent,
         conversations,
         notifications,
         connections,

@@ -11,20 +11,24 @@ import {
   Filter,
   Sparkles,
   Music
+  ,Bookmark
 } from 'lucide-react';
 
 export default function GigsPage() {
   const {
     gigs,
+    events,
     setIsGigModalOpen,
     setApplyGigModalData,
     viewProfile,
-    currentUser
+    savedGigIds,
+    toggleSavedEvent
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedType, setSelectedType] = useState('All');
   const [selectedInstrument, setSelectedInstrument] = useState('All');
+  const [eventView, setEventView] = useState('all');
 
   const gigTypes = [
     'All',
@@ -36,6 +40,7 @@ export default function GigsPage() {
   ];
 
   const filteredGigs = gigs.filter(g => {
+    if (eventView === 'saved' && !savedGigIds.includes(g.id)) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       const matchTitle = g.title.toLowerCase().includes(q);
@@ -83,6 +88,13 @@ export default function GigsPage() {
 
       {/* Search & Filter Toolbar */}
       <div className="bg-white rounded-3xl p-5 border border-[#E4D4BD] card-shadow space-y-4">
+        <div className="flex gap-2">
+          {[['all', 'All Events'], ['saved', 'Saved']].map(([id, label]) => (
+            <button key={id} onClick={() => setEventView(id)} className={`px-4 py-2 rounded-xl text-xs font-bold transition ${eventView === id ? 'bg-[#422315] text-white' : 'bg-[#F8EFDF] text-[#614530] border border-[#E4D4BD]'}`}>
+              {label}{id === 'saved' ? ` (${savedGigIds.length})` : ''}
+            </button>
+          ))}
+        </div>
         <div className="relative">
           <Search className="w-4 h-4 text-[#8a684b] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -114,7 +126,14 @@ export default function GigsPage() {
 
       {/* Gigs List */}
       <div className="space-y-4">
-        {filteredGigs.length === 0 ? (
+        {eventView === 'saved' && events.filter(event => savedGigIds.includes(event.id)).map(event => (
+          <div key={event.id} className="bg-white border border-[#E4D4BD] rounded-3xl p-5 card-shadow flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#E4D4BD] flex-shrink-0"><img src={event.image} alt="" className="w-full h-full object-cover" /></div>
+            <div className="min-w-0 flex-1"><p className="text-[11px] font-bold text-amber-800">{event.tag} · {event.dateMonth} {event.dateDay}</p><h3 className="font-serif font-bold text-[#422315] truncate">{event.title}</h3><p className="text-xs text-[#7d6148]">{event.location} · {event.time}</p></div>
+            <button type="button" aria-label="Remove from saved events" onClick={() => toggleSavedEvent(event.id)} className="p-2 rounded-xl text-amber-700 bg-amber-50"><Bookmark className="w-5 h-5" fill="currentColor" /></button>
+          </div>
+        ))}
+        {filteredGigs.length === 0 && !(eventView === 'saved' && events.some(event => savedGigIds.includes(event.id))) ? (
           <div className="bg-white border border-[#E4D4BD] rounded-3xl p-12 text-center space-y-3 card-shadow">
             <Briefcase className="w-12 h-12 text-[#b39982] mx-auto" />
             <h3 className="text-base font-bold text-[#422315]">No events found matching criteria</h3>
@@ -140,9 +159,12 @@ export default function GigsPage() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-serif font-bold text-[#422315]">
-                  {gig.title}
-                </h3>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-serif font-bold text-[#422315]">{gig.title}</h3>
+                  <button type="button" aria-label={savedGigIds.includes(gig.id) ? 'Remove from saved events' : 'Save event'} aria-pressed={savedGigIds.includes(gig.id)} onClick={() => toggleSavedEvent(gig.id)} className={`p-2 -mt-2 rounded-xl transition ${savedGigIds.includes(gig.id) ? 'text-amber-700 bg-amber-50' : 'text-[#8a684b] hover:bg-[#F8EFDF]'}`}>
+                    <Bookmark className="w-5 h-5" fill={savedGigIds.includes(gig.id) ? 'currentColor' : 'none'} />
+                  </button>
+                </div>
 
                 <p className="text-xs text-[#4b3523] leading-relaxed">
                   {gig.description}

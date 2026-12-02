@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Calendar, TrendingUp, Sparkles, ArrowRight } from 'lucide-react';
+import { Calendar, TrendingUp, Sparkles, ArrowRight, Bookmark } from 'lucide-react';
 
 export default function RightSidebar() {
   const {
@@ -9,6 +9,8 @@ export default function RightSidebar() {
     setGlobalSearch,
     setApplyGigModalData,
     gigs
+    ,savedGigIds,
+    toggleSavedEvent
   } = useApp();
 
   const trendingTags = [
@@ -71,6 +73,9 @@ export default function RightSidebar() {
               </div>
 
               {/* Right Thumbnail Image */}
+              <button type="button" aria-label={savedGigIds.includes(ev.id) ? 'Remove from saved events' : 'Save event'} aria-pressed={savedGigIds.includes(ev.id)} onClick={(e) => { e.stopPropagation(); toggleSavedEvent(ev.id); }} className={`p-1.5 rounded-lg transition ${savedGigIds.includes(ev.id) ? 'text-amber-700 bg-amber-100' : 'text-[#8a684b] hover:bg-[#F1E5CF]'}`}>
+                <Bookmark className="w-4 h-4" fill={savedGigIds.includes(ev.id) ? 'currentColor' : 'none'} />
+              </button>
               <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-[#E4D4BD] bg-[#F8EFDF]">
                 <img
                   src={ev.image}

@@ -1995,7 +1995,7 @@ collaborationPreferences: [
   isVerified: false,
   headline: "Percussionist | Tabla, Clapbox & Djembe",
   location: "Bengaluru, Karnataka",
-  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796224832/nihar.jpg",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796229735/nihar_1.jpg",
   coverImage: null,
   primaryRole: "Percussionist",
   instruments: ["Tabla", "Clapbox", "Djembe"],
