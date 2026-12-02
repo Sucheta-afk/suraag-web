@@ -1987,6 +1987,89 @@ collaborationPreferences: [
     canCreatePortfolio: true,
     publicAfterApproval: true
   }
+},
+{
+  id: "user-nihar-upadhya",
+  name: "Nihar Upadhya",
+  stageName: "Nihar Upadhya",
+  isVerified: false,
+  headline: "Percussionist | Tabla, Clapbox & Djembe",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796224832/nihar.jpg",
+  coverImage: null,
+  primaryRole: "Percussionist",
+  instruments: ["Tabla", "Clapbox", "Djembe"],
+  genres: ["Hindustani Classical", "Western Music"],
+  openToGigs: true,
+  gigTypes: [
+    "Live Performances",
+    "Percussion Collaborations",
+    "Jugalbandi",
+    "Cultural Programmes"
+  ],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+  bio: "Nihar Upadhya is a passionate percussionist specialising in tabla and clapbox, with 12 years of musical practice. With a deep love for Indian music, he enjoys exploring different musical styles, performing live and creating unique rhythmic covers. He has developed his own distinctive approach to playing the tabla and clapbox, bringing individuality and energy to his performances.",
+  audioTracks: [],
+  videos: [],
+  skills: [
+    { name: "Tabla", endorsements: 0 },
+    { name: "Clapbox", endorsements: 0 },
+    { name: "Djembe", endorsements: 0 },
+    { name: "Rhythm", endorsements: 0 },
+    { name: "Percussion", endorsements: 0 },
+    { name: "Jugalbandi", endorsements: 0 }
+  ],
+  gear: [],
+  experiences: [],
+  endorsements: [],
+  musicalIdentity: "I possess my own style of playing tabla and clapbox that grabs everyone's attention.",
+  musicalTraining: {
+    yearsOfPractice: 12,
+    numberOfGurus: 2,
+    gurus: [
+      {
+        name: "Shri Hemanth Kulkarni",
+        style: "Hindustani and Western"
+      }
+    ],
+    institutions: [],
+    style: "Hindustani and Western"
+  },
+  achievements: [
+    "Created a tabla world record documented in record books (as stated in submission; specific record title and source not provided).",
+    "Performed in more than 50 programmes.",
+    "Won prizes at cultural programmes held during Yuva Dasara."
+  ],
+  notablePerformances: [
+    "Nine-day Navratri programme at Shankar Math.",
+    "Jugalbandi performance.",
+    "Yuva Dasara."
+  ],
+  collaborationPreferences: [
+    "Open to musical collaborations and live performances.",
+    "Interested in creating music with other artists.",
+    "Available for collaboration enquiries through Instagram DM or WhatsApp."
+  ],
+  socialLinks: {
+    instagram: "https://www.instagram.com/niharupadhya_21",
+    youtube: null,
+    facebook: null,
+    other: [
+      "@PERCUSSIONDUO26"
+    ]
+  },
+  contact: {
+    email: "niharupadhya@gmail.com",
+    phone: "9606233836",
+    publicDetails: ["phone", "instagram", "otherSocialLinks"]
+  },
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true
+  }
 }
 ];
 
