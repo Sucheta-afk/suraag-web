@@ -174,8 +174,9 @@ export default function PublicArtistPage({ artist }) {
     const nameLines = wrapText(name || 'Suraag Artiste', nameFont, rightWidth);
     const roleLines = wrapText(artist.primaryRole || 'Suraag Artiste', roleFont, rightWidth);
     const locationLines = artist.location ? wrapText(artist.location, '23px Arial, sans-serif', rightWidth) : [];
-    const statementLines = statement ? wrapText(statement, statementFont, rightWidth - 30) : [];
-    const specialisations = [...(skills || [])].filter(Boolean).slice(0, 5);
+    const allStatementLines = statement ? wrapText(statement, statementFont, rightWidth - 30) : [];
+    // Keep the downloadable card's Genre chips in sync with the profile page.
+    const specialisations = profileGenreItems.slice(0, 5);
     context.font = '600 18px Arial, sans-serif';
     const chipRows = [];
     for (const label of specialisations) {
@@ -189,10 +190,21 @@ export default function PublicArtistPage({ artist }) {
       row.width += (row.items.length > 1 ? 12 : 0) + width;
     }
 
-    let contentBottom = 250 + nameLines.length * 88 + roleLines.length * 52 + locationLines.length * 32 + 26;
-    contentBottom += statementLines.length * 38 + 26;
-    contentBottom += specialisations.length ? 30 + chipRows.length * 48 : 20;
-    canvas.height = Math.max(760, contentBottom + qrSize + pad * 2 + 30, 110 + qrSize + 100);
+    const cardHeight = 1000;
+    const introBottom = 250 + nameLines.length * 88 + roleLines.length * 52 + locationLines.length * 32 + 26;
+    const genreHeight = specialisations.length ? 54 + chipRows.length * 48 : 0;
+    const qrTop = cardHeight - pad - qrSize;
+    const statementRoom = qrTop - 30 - introBottom - 26 - genreHeight;
+    const maxStatementLines = Math.max(0, Math.min(5, Math.floor(statementRoom / 38)));
+    const statementLines = allStatementLines.slice(0, maxStatementLines);
+    if (allStatementLines.length > maxStatementLines && statementLines.length) {
+      const lastLineIndex = statementLines.length - 1;
+      statementLines[lastLineIndex] = `${statementLines[lastLineIndex].replace(/[.,;:!?\s]+$/, '')}…`;
+    }
+
+    // Keep the downloadable card a consistent landscape size so long bios
+    // do not stretch the image or push the portrait and QR code apart.
+    canvas.height = 1000;
 
     context.fillStyle = '#24150f';
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -202,9 +214,9 @@ export default function PublicArtistPage({ artist }) {
     context.stroke();
 
     const portraitX = 88;
-    const portraitY = pad + 70;
     const portraitWidth = 520;
-    const portraitHeight = Math.min(canvas.height - 2 * portraitY, Math.max(390, contentBottom - pad));
+    const portraitHeight = 520;
+    const portraitY = (canvas.height - portraitHeight) / 2;
     context.save();
     roundedRect(portraitX, portraitY, portraitWidth, portraitHeight, 8);
     context.clip();

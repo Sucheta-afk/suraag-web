@@ -1794,6 +1794,113 @@ collaborationPreferences: [
     canCreatePortfolio: true,
     publicAfterApproval: true
   }
+},
+{
+  id: "user-harshith-kumar",
+  name: "Harshith Kumar",
+  stageName: "Harshith Kumar",
+  isVerified: false,
+  headline: "Carnatic Classical Vocalist | Vidwath Final | 250+ Concerts",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796213000/harshithkumar.jpg",
+  coverImage: null,
+  primaryRole: "Carnatic Classical Vocalist",
+  instruments: ["Vocals", "Mridangam (Basic)", "Violin (Basic)"],
+  genres: ["Carnatic Classical"],
+  openToGigs: true,
+  gigTypes: [
+    "Vocal Concerts",
+    "Music Workshops",
+    "Lecture-Demonstrations",
+    "Interactive Sessions",
+    "Mentoring",
+    "Cultural and Institutional Collaborations"
+  ],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+  bio: "Harshith Kumar is a Carnatic classical vocalist from Mangaluru, Karnataka, who began his musical journey at the age of three and a half. With 19 years of musical practice, he has presented over 250 concerts across India and received more than 600 prizes and awards at District, State, National and International levels. He trained under Vidushi Smt. Girija G. Bhat and Vidwan T. G. Gopalakrishnan, with additional training in violin and mridangam. He completed the Vidwath Final in Carnatic Music in 2026 with 86% marks and secured 3rd State Rank in the Senior Grade Vocal Examination in 2020. A recipient of the Karnataka Sangeetha Nritya Academy Scholarship, he was also awarded a B Grade in Carnatic Classical Vocal by All India Radio, Mysuru, in November 2026. His musical interests include raga and tala systems, musicology, compositional structures and the works of eminent vaggeyakaras, with a commitment to preserving and promoting Indian classical music.",
+  audioTracks: [],
+  videos: [
+    "https://youtu.be/C8rFL9OdeNY?si=VtLQyiFqX50C8T_n",
+    "https://youtu.be/nUoBbQ5lDO8?si=LNROZwK-T0KEqK_q",
+    "https://youtu.be/Pv0U2CThBB4?si=PjxGJPkaPSP2oJRL"
+  ],
+  skills: [
+    { name: "Carnatic Classical Vocal", endorsements: 0 },
+    { name: "Manodharma Sangeetham", endorsements: 0 },
+    { name: "Raga Alapana", endorsements: 0 },
+    { name: "Neraval", endorsements: 0 },
+    { name: "Kalpana Swaras", endorsements: 0 },
+    { name: "Raga and Tala Systems", endorsements: 0 },
+    { name: "Musicology", endorsements: 0 },
+    { name: "Mridangam", endorsements: 0 },
+    { name: "Violin", endorsements: 0 }
+  ],
+  gear: [],
+  experiences: [],
+  endorsements: [],
+  musicalIdentity: "My musical identity is deeply rooted in manodharma sangeetham. I am particularly drawn to improvisation through raga alapana, neraval and kalpana swaras, where creativity and a deep understanding of the raga come together. I enjoy exploring the melodic dimensions and intricate nuances of ragas while remaining grounded in tradition. For me, Carnatic music is about interpreting and expressing the musical depth of each raga through individual creativity.",
+  musicalTraining: {
+    yearsOfPractice: 19,
+    numberOfGurus: 2,
+    gurus: [
+      {
+        name: "Vidushi Smt. Girija G. Bhat",
+        style: "Carnatic"
+      },
+      {
+        name: "Vidwan T. G. Gopalakrishnan",
+        style: "Carnatic"
+      }
+    ],
+    institutions: ["Sangitharanga (Reg.), Surathkal"],
+    style: "Carnatic"
+  },
+  achievements: [
+    "Completed the Vidwath Final in Carnatic Music under Karnataka State Dr. Gangubai Hangal Music and Performing Arts University, Mysuru, securing 86% marks (2026).",
+    "Awarded B Grade in Carnatic Classical Vocal by All India Radio (AIR), Mysuru (November 2026).",
+    "Secured 3rd State Rank in the Senior Grade Vocal Examination conducted by the Karnataka Secondary Education Examination Board (2020).",
+    "Recipient of the Karnataka Sangeetha Nritya Academy Scholarship (2021–2022).",
+    "Recognised by Sangeetha Parishath, Mangaluru, with the Aroor Brothers Charitable Trust Award.",
+    "Recognised as Best Performer and Runner-Up by Veenadhari Institute of Music International Award.",
+    "Selected as a semi-finalist in Sangeetha Yatra, Shri Shankara TV Carnatic music reality show (2017).",
+    "Recipient of 600+ prizes and awards at District, State, National and International levels."
+  ],
+  notablePerformances: [
+    "70th Margazhi Mela, Krishna Gana Sabha, Chennai — scheduled performance on 14 December 2026.",
+    "Yuva Sangeethothsava, Sangeetha Parishath, Mangaluru.",
+    "Shringeri Sharada Peetham, Karnataka.",
+    "Rajangana, Sri Krishna Matha, Udupi, Karnataka.",
+    "Makreri Temple, Kannur, Kerala.",
+    "Akhanda Thyagaraja Aradhana Yajnam.",
+    "Bekal Gokulam Goshala Nadopasana Concert, Kasaragod, Kerala.",
+    "Dhyana Maha Yagnam Concert, Agathiyar Dhyan Ashram, Jolarpettai, Tamil Nadu.",
+    "Lalithambika Sangeetha Natya Koodam, Thiruvananthapuram, Kerala.",
+    "Presented 250+ Carnatic vocal concerts across India."
+  ],
+  collaborationPreferences: [
+    "Open to performance opportunities and vocal concerts.",
+    "Interested in collaborating with organisations and cultural institutions.",
+    "Available for music workshops, lecture-demonstrations and interactive sessions.",
+    "Open to mentoring aspiring musicians and contributing to initiatives that promote and preserve Indian classical music."
+  ],
+  socialLinks: {
+    instagram: "https://www.instagram.com/harshithkumarmusic",
+    youtube: null,
+    facebook: "https://www.facebook.com/share/1L7h1KKcNH/",
+    other: []
+  },
+  contact: {
+    email: "harshithkumarmusic1@gmail.com",
+    phone: "+91 9164594587",
+    publicDetails: ["email", "instagram", "phone"]
+  },
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true
+  }
 }
 ];
 
