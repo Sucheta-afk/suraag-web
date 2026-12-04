@@ -2400,7 +2400,7 @@ collaborationPreferences: [
   experiences: [],
   endorsements: [],
 
-  musicalIdentity: "As a student of music over all these years, I believe in the importance of consistent practice, ideally at least twice a day. I am constantly learning and exploring, with a keen interest in Hindustani music while remaining rooted in my Carnatic training.",
+  musicalIdentity: "  I'm just trying to fetch some knowledge with a mug in the deep ocean of music. I am constantly learning and exploring, with a keen interest in Hindustani music while remaining rooted in my Carnatic training.",
 
   musicalTraining: {
     yearsOfPractice: 12,
