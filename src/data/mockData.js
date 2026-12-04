@@ -2069,6 +2069,387 @@ collaborationPreferences: [
   portfolioConsent: {
     canCreatePortfolio: true,
     publicAfterApproval: true
+  },
+  
+},
+{
+  id: "user-sujay-v-kulkarni",
+  name: "Sujay V Kulkarni",
+  stageName: "Sujay V Kulkarni",
+  isVerified: false,
+  headline: "Tabla Artist | Percussionist | Vocalist | Multi-Genre Musician",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796398185/inbound8130291110213519524.jpg", // Upload submitted photo to Cloudinary and add URL
+  coverImage: null,
+  primaryRole: "Tabla Artist",
+  instruments: [
+    "Tabla (Vibhakar)",
+    "Drums",
+    "Vocals",
+    "Harmonium (Beginner)"
+  ],
+  genres: [
+    "Hindustani Classical",
+    "Carnatic",
+    "Fusion",
+    "Devotional",
+    "Light Music",
+    "Bollywood"
+  ],
+  openToGigs: true,
+  gigTypes: [
+    "Solo Tabla Performances",
+    "Live Performances",
+    "Fusion Collaborations",
+    "Cultural Programmes",
+    "Devotional Performances",
+    "Vocal Performances"
+  ],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "By the grace of Saraswati and his Gurus, Sujay V Kulkarni draws inspiration from the Haridasas and views music as a medium not just for expression, but as an offering to the divine. With 16 years of musical practice, he has represented India at international forums, including the Indo-Sri Lanka Economic Summit and G20 initiatives in Colombo, through solo tabla performances. He has also had opportunities to collaborate with artists across diverse musical backgrounds, exploring music as a form of devotion, expression and connection.",
+
+  audioTracks: [],
+  videos: [
+    {
+      title: "Tabla Solo - 20 Minutes",
+      url: "https://youtu.be/Y8SrDu1O2Dw",
+      type: "YouTube"
+    },
+    {
+      title: "Tabla Solo - 10 Minutes",
+      url: "https://youtu.be/UQB768_RFiQ",
+      type: "YouTube"
+    },
+    {
+      title: "Fusion Performance",
+      url: "https://www.instagram.com/reel/DH9IE0KzaMX/",
+      type: "Instagram"
+    },
+    {
+      title: "Vocal Performance",
+      url: "https://www.instagram.com/reel/DfwWQtrT7N6/",
+      type: "Instagram"
+    }
+  ],
+
+  skills: [
+    { name: "Tabla", endorsements: 0 },
+    { name: "Percussion", endorsements: 0 },
+    { name: "Drums", endorsements: 0 },
+    { name: "Hindustani Classical Music", endorsements: 0 },
+    { name: "Carnatic Music", endorsements: 0 },
+    { name: "Vocal Music", endorsements: 0 },
+    { name: "Fusion Music", endorsements: 0 },
+    { name: "Harmonium", endorsements: 0 },
+    { name: "Musical Collaboration", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [],
+  endorsements: [],
+
+  musicalIdentity: "Offering music to the divine through devotion and expression, while using music as a medium to reflect the needs of the hour.",
+
+  musicalTraining: {
+    yearsOfPractice: 16,
+    numberOfGurus: 4,
+    gurus: [
+      {
+        name: "Pt. Suresh Hegde",
+        style: "Hindustani - Delhi and Ajarada Gharanas"
+      },
+      {
+        name: "Vid. Sameer Havaldar",
+        style: "Hindustani Vocal - Kirana Gharana"
+      },
+      {
+        name: "Pt. Keshav Joshi",
+        style: "Hindustani Tabla"
+      },
+      {
+        name: "Vid. Rajmohan",
+        style: "Hindustani Tabla"
+      }
+    ],
+    institutions: [
+      "Shree Mata Sangeeta Shale"
+    ],
+    style: "Hindustani Classical, Delhi and Ajarada Gharanas, Kirana Gharana"
+  },
+
+  achievements: [
+    "Global Icon Awardee.",
+    "Recipient of the Sangeeta Prabhakar National Award.",
+    "Recipient of the Chamundeshwari National Award.",
+    "Winner of Swaramanjari in the Instrumental (Tabla) category.",
+    "Secured 3rd place at Swaramanjari in Hindustani Vocal.",
+    "Recognised winner of the RV University Talent Showcase.",
+    "Lifetime Member of the Global Economic Forum.",
+    "Featured vocal contributor in 'Bhashe Kannada Bhava Kannada', a song featured on the Chief Minister of Karnataka's Instagram feed.",
+    "Represented India through solo tabla performances at international forums, including the Indo-Sri Lanka Economic Summit and G20 initiatives in Colombo."
+  ],
+
+  notablePerformances: [
+    "Indo-Sri Lanka Economic Summit, Bandaranaike International Convention Center, Colombo.",
+    "Cultural presentation during the gathering of G20 delegates, Colombo.",
+    "Mysuru Chamundeshwari Temple Programme organised by NCDA (National Classical Dance Academy).",
+    "Shree Mata Sangeeta Shale Annual Programme.",
+    "NCDA Sangeeta Prabhakar Programme.",
+    "Lasya Vardhana Trust performances.",
+    "Dhwani Muzics Ensemble performances."
+  ],
+
+  collaborationPreferences: [
+    "Open to musical collaborations across genres and traditions.",
+    "Available for solo tabla and other live performances.",
+    "Interested in devotional, fusion and collaborative musical projects.",
+    "Available for collaboration enquiries through Instagram DM or WhatsApp."
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/sujaykulkarni2211",
+    youtube: "https://www.youtube.com/@sujaykulkarni2211",
+    facebook: null,
+    other: []
+  },
+
+  contact: {
+    email: "sujaykulkarni2211@gmail.com",
+    phone: "+919380142763",
+    publicDetails: ["email", "phone", "instagram"]
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: false,
+    publicAfterApproval: true
+  }
+},
+{
+  id: "user-abhinav-iyengar",
+  name: "Abhinav Iyengar",
+  stageName: "Abhinav Iyengar",
+  isVerified: false,
+  headline: "Carnatic Violinist | Classical & Fusion Musician",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796398416/IMG_5361.jpg",
+  coverImage: null,
+  primaryRole: "Violinist",
+  instruments: [
+    "Violin"
+  ],
+  genres: [
+    "Carnatic Classical",
+    "Fusion"
+  ],
+  openToGigs: true,
+  gigTypes: [
+    "Solo Carnatic Violin Performances",
+    "Live Concerts",
+    "Fusion Collaborations",
+    "Music Festivals",
+    "Cultural Programmes",
+    "Collaborative Performances"
+  ],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "Abhinav Iyengar is a Carnatic violinist with 14 years of musical practice, primarily rooted in Carnatic Classical music while actively exploring its fusion possibilities with different genres. Shaped by the guidance of his Gurus and inspired by musicians like Dr. L. Subramaniam and Dr. Ambi Subramaniam, he is working towards establishing himself as a solo Carnatic violinist. Alongside his classical journey, he is also developing his own fusion band and exploring new musical possibilities.",
+
+  audioTracks: [],
+  videos: [
+    {
+      title: "Featured Violin Performance",
+      url: "https://youtu.be/QaBHUu7Qpvo",
+      type: "YouTube"
+    }
+  ],
+
+  skills: [
+    { name: "Carnatic Violin", endorsements: 0 },
+    { name: "Violin", endorsements: 0 },
+    { name: "Carnatic Classical Music", endorsements: 0 },
+    { name: "Fusion Music", endorsements: 0 },
+    { name: "Solo Performance", endorsements: 0 },
+    { name: "Musical Collaboration", endorsements: 0 },
+    { name: "Concert Performance", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [],
+  endorsements: [],
+
+  musicalIdentity: "My approach to Carnatic Music has been shaped by all of my Gurus and the wonderful musicians I have met and heard in my life. Inspired particularly by Dr. L. Subramaniam and Dr. Ambi Subramaniam, I am finding my own way towards becoming a solo Carnatic violinist while exploring the fusion possibilities of Carnatic music through my own fusion band.",
+
+  musicalTraining: {
+    yearsOfPractice: 14,
+    numberOfGurus: 4,
+    gurus: [
+      {
+        name: "Lakshmi Sateesh",
+        style: "Carnatic"
+      },
+      {
+        name: "S V Ramachandran",
+        style: "Carnatic"
+      },
+      {
+        name: "Ambi Subramaniam",
+        style: "Carnatic"
+      },
+      {
+        name: "Abhishek N S",
+        style: "Carnatic"
+      }
+    ],
+    institutions: [],
+    style: "Carnatic Classical"
+  },
+
+  achievements: [
+    "Won awards at Shanmukhananda Fine Arts, Mumbai.",
+    "Won awards at Mulund Fine Arts, Mumbai.",
+    "Won awards at Vashi Fine Arts, Mumbai."
+  ],
+
+  notablePerformances: [
+    "Rama Seva Mandali, Nettigere, Bengaluru.",
+    "Lakshmi Narayana Global Music Festival, Chennai.",
+    "Lakshmi Narayana Global Music Festival, Kochi.",
+    "Soorya Festival, Trivandrum.",
+    "Thureeyam Music Festival, Payyanur.",
+    "Cultural exchange concert conducted by the Japanese Foundation, Bengaluru.",
+    "TEDx Davangere with Carnatic Adda."
+  ],
+
+  collaborationPreferences: [
+    "Open to collaborations through social media.",
+    "Welcomes opportunities for live gigs and concerts.",
+    "Interested in Carnatic and cross-genre fusion collaborations.",
+    "Available for collaboration enquiries through Instagram."
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/abhinav_iyengar",
+    youtube: "https://youtube.com/@abhinav_iyengar",
+    facebook: null,
+    other: [
+      "https://youtube.com/@abhinav_iyengar"
+    ]
+  },
+
+  contact: {
+    email: "vasanthakalyan05@gmail.com",
+    phone: "9137254310",
+    publicDetails: ["email", "instagram", "otherSocialLinks"]
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: false,
+    publicAfterApproval: true
+  }
+},
+{
+  id: "user-abhishek-srinivas",
+  name: "Abhishek Srinivas",
+  stageName: "Abhishek Srinivas",
+  isVerified: false,
+  headline: "Carnatic Classical Vocalist | Music Enthusiast",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796398627/image_2026-12-04_164547929.png",
+  coverImage: null,
+  primaryRole: "Carnatic Classical Musician",
+  instruments: [],
+  genres: [
+    "Carnatic Classical"
+  ],
+  openToGigs: true,
+  gigTypes: [
+    "Live Concerts",
+    "Jamming Sessions",
+    "Private Baithaks",
+    "Cultural Programmes",
+    "Classical Music Performances"
+  ],
+  rate: null,
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "Abhishek Srinivas is a Carnatic-trained musician with 12 years of musical learning and a lifelong commitment to exploring the world of music. Describing his journey as an attempt to fetch water in a small mug from the vast ocean of music, he remains a dedicated student, always eager to learn. While rooted in Carnatic music, he is particularly interested in exploring Hindustani musical styles. His journey is guided by curiosity, consistent practice and a deep love for music.",
+
+  audioTracks: [],
+  videos: [],
+
+  skills: [
+    { name: "Carnatic Classical Music", endorsements: 0 },
+    { name: "Music Practice", endorsements: 0 },
+    { name: "Classical Music", endorsements: 0 },
+    { name: "Bhavageete", endorsements: 0 },
+    { name: "Live Performance", endorsements: 0 },
+    { name: "Musical Collaboration", endorsements: 0 },
+    { name: "Jamming Sessions", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [],
+  endorsements: [],
+
+  musicalIdentity: "As a student of music over all these years, I believe in the importance of consistent practice, ideally at least twice a day. I am constantly learning and exploring, with a keen interest in Hindustani music while remaining rooted in my Carnatic training.",
+
+  musicalTraining: {
+    yearsOfPractice: 12,
+    numberOfGurus: 5,
+    gurus: [
+      {
+        name: "Vid. Karthik Mattur",
+        style: "Carnatic"
+      }
+    ],
+    institutions: [
+      "Arunodaya"
+    ],
+    style: "Carnatic Classical, with an interest in Hindustani music"
+  },
+
+  achievements: [
+    "1st place winner at a musical event organised by Kannada Sangha in association with HAL.",
+    "Winner of the Bhavageete Festival at Ravindra Kalakshetra."
+  ],
+
+  notablePerformances: [
+    "IIMB Bengaluru Jatre Festival (11 December 2026).",
+    "Ravindra Kalakshetra Yuva Concert."
+  ],
+
+  collaborationPreferences: [
+    "Open to live concerts and musical collaborations.",
+    "Interested in jamming sessions with fellow musicians.",
+    "Welcomes opportunities for private baithaks.",
+    "Available for collaboration enquiries through Instagram."
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/theabhisheksr/",
+    youtube: null,
+    facebook: null,
+    other: []
+  },
+
+  contact: {
+    email: "abhifullhere@gmail.com",
+    phone: "+919448116995",
+    publicDetails: ["email", "instagram"]
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true
   }
 }
 ];
