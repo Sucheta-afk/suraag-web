@@ -2230,8 +2230,8 @@ collaborationPreferences: [
 },
 {
   id: "user-abhinav-iyengar",
-  name: "Abhinav Iyengar",
-  stageName: "Abhinav Iyengar",
+  name: "Vid. Abhinav Iyengar",
+  stageName: "Vid. Abhinav Iyengar",
   isVerified: false,
   headline: "Carnatic Violinist | Classical & Fusion Musician",
   location: "Bengaluru, Karnataka",
@@ -2259,7 +2259,7 @@ collaborationPreferences: [
   profileViews: 0,
   playsCount: 0,
 
-  bio: "Abhinav Iyengar is a Carnatic violinist with 14 years of musical practice, primarily rooted in Carnatic Classical music while actively exploring its fusion possibilities with different genres. Shaped by the guidance of his Gurus and inspired by musicians like Dr. L. Subramaniam and Dr. Ambi Subramaniam, he is working towards establishing himself as a solo Carnatic violinist. Alongside his classical journey, he is also developing his own fusion band and exploring new musical possibilities.",
+  bio: "Vid. Abhinav Iyengar is a Carnatic violinist with 14 years of musical practice, primarily rooted in Carnatic Classical music while actively exploring its fusion possibilities with different genres. Shaped by the guidance of his Gurus and inspired by musicians like Dr. L. Subramaniam and Dr. Ambi Subramaniam, he is working towards establishing himself as a solo Carnatic violinist. Alongside his classical journey, he is also developing his own fusion band and exploring new musical possibilities.",
 
   audioTracks: [],
   videos: [
@@ -2284,26 +2284,26 @@ collaborationPreferences: [
   experiences: [],
   endorsements: [],
 
-  musicalIdentity: "My approach to Carnatic Music has been shaped by all of my Gurus and the wonderful musicians I have met and heard in my life. Inspired particularly by Dr. L. Subramaniam and Dr. Ambi Subramaniam, I am finding my own way towards becoming a solo Carnatic violinist while exploring the fusion possibilities of Carnatic music through my own fusion band.",
+  musicalIdentity: "My approach to Carnatic Music has been shaped by all of my Gurus and the wonderful musicians I have met and heard in my life. Inspired by his idols Dr. L. Subramaniam and Dr. Ambi Subramaniam, I am finding my own way towards becoming a solo Carnatic violinist while exploring the fusion possibilities of Carnatic music through my own fusion band.",
 
   musicalTraining: {
     yearsOfPractice: 14,
     numberOfGurus: 4,
     gurus: [
       {
-        name: "Lakshmi Sateesh",
+        name: "Vid. Lakshmi Sateesh",
         style: "Carnatic"
       },
       {
-        name: "S V Ramachandran",
+        name: "Vid. S V Ramachandran",
         style: "Carnatic"
       },
       {
-        name: "Ambi Subramaniam",
+        name: "Dr. Ambi Subramaniam",
         style: "Carnatic"
       },
       {
-        name: "Abhishek N S",
+        name: "Vid. Abhishek N S",
         style: "Carnatic"
       }
     ],
