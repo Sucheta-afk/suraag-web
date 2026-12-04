@@ -2259,7 +2259,7 @@ collaborationPreferences: [
   profileViews: 0,
   playsCount: 0,
 
-  bio: "Vid. Abhinav Iyengar is a Carnatic violinist with 14 years of musical practice, primarily rooted in Carnatic Classical music while actively exploring its fusion possibilities with different genres. Shaped by the guidance of his Gurus and inspired by musicians like Dr. L. Subramaniam and Dr. Ambi Subramaniam, he is working towards establishing himself as a solo Carnatic violinist. Alongside his classical journey, he is also developing his own fusion band and exploring new musical possibilities.",
+  bio: "Vid. Abhinav Iyengar is a Carnatic violinist with 14 years of musical practice, primarily rooted in Carnatic Classical music while actively exploring its fusion possibilities with different genres. Shaped by the guidance of his Gurus and inspired by his idols, Dr. L. Subramaniam and Dr. Ambi Subramaniam, he is working towards establishing himself as a solo Carnatic violinist. Alongside his classical journey, he is also developing his own fusion band and exploring new musical possibilities.",
 
   audioTracks: [],
   videos: [
