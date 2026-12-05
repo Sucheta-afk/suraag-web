@@ -10,8 +10,11 @@ function escapeHtml(value) {
     .replaceAll("'", '&#039;');
 }
 
-function websiteBaseUrl(request) {
-  return new URL(request.url, `https://${request.headers.host || 'suraag.in'}`).origin;
+export function websiteBaseUrl(request) {
+  const host = request.headers.host || process.env.VERCEL_URL || 'localhost';
+  const forwardedProtocol = request.headers['x-forwarded-proto']?.split(',')[0].trim();
+  const protocol = forwardedProtocol || (host === 'localhost' || host.startsWith('localhost:') ? 'http' : 'https');
+  return new URL(request.url, `${protocol}://${host}`).origin;
 }
 
 function cloudinaryImageUrl(value, baseUrl) {

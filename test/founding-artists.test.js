@@ -17,7 +17,7 @@ import {
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 import { artistSlug } from '../src/utils/artistSlug.js';
 import { fetchPublicArtist } from '../src/server/backendPublicArtist.js';
-import { buildArtistPreviewHtml } from '../api/profile-preview.js';
+import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
 
 test('maps all 26 Cloudinary founding artists to backend user documents', () => {
   const users = buildFoundingArtistDocuments();
@@ -361,6 +361,17 @@ test('server-rendered social metadata uses the canonical dynamic profile URL and
   assert.match(html, /An &amp;amp; artist bio/);
   assert.match(html, /https:\/\/res\.cloudinary\.com\/suraag\/image\/upload\/profile\.jpg/);
   assert.doesNotMatch(html, /portfolioCreationConsent|portfolioVisibility/);
+});
+
+test('social preview URLs use the active Vercel host', () => {
+  assert.equal(websiteBaseUrl({
+    url: '/api/profile-preview?slug=artist',
+    headers: { host: 'artist-site.vercel.app' }
+  }), 'https://artist-site.vercel.app');
+  assert.equal(websiteBaseUrl({
+    url: '/api/profile-preview?slug=artist',
+    headers: { host: 'localhost:3000' }
+  }), 'http://localhost:3000');
 });
 
 test('public artist proxy calls the configured backend without caching', async () => {
