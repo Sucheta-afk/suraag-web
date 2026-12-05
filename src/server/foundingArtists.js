@@ -174,7 +174,7 @@ export function buildFoundingArtistDocuments(sourceProfiles = INITIAL_MUSICIANS)
   return mapFoundingArtistProfiles(candidates);
 }
 
-export function planFoundingArtistMigration(documents, existingUsers) {
+export function planFoundingArtistMigration(documents, existingUsers, { publishApproved = false } = {}) {
   return documents.map((document) => {
     const identityUsers = existingUsers.filter((existing) =>
       IDENTITY_FIELDS.some((field) => existing[field] === document[field]));
@@ -235,23 +235,8 @@ export function planFoundingArtistMigration(documents, existingUsers) {
       };
     }
 
-    if (existing.username === undefined || existing.username === null) {
-      return {
-        action: 'existing',
-        document,
-        existingUsername: null,
-        usernameUpdate: document.username,
-        updateGuard: {
-          name: existing.name,
-          photoUrl: existing.photoUrl,
-          'profileData.id': existing.profileData.id,
-          'profileData.avatar': existing.profileData.avatar
-        },
-        reason: 'verified previous-importer profile has no username'
-      };
-    }
-
-    if (typeof existing.username !== 'string' || !VALID_SLUG.test(existing.username)) {
+    const usernameMissing = existing.username === undefined || existing.username === null;
+    if (!usernameMissing && (typeof existing.username !== 'string' || !VALID_SLUG.test(existing.username))) {
       return {
         action: 'reject',
         document,
@@ -259,16 +244,48 @@ export function planFoundingArtistMigration(documents, existingUsers) {
       };
     }
 
-    return {
+    const item = {
       action: 'existing',
       document,
       existingUsername: existing.username,
-      reason: 'verified previous-importer profile; existing username preserved'
+      reason: usernameMissing
+        ? 'verified previous-importer profile has no username'
+        : 'verified previous-importer profile; existing username preserved'
     };
+
+    if (usernameMissing) {
+      item.usernameUpdate = document.username;
+      item.updateGuard = {
+        name: existing.name,
+        photoUrl: existing.photoUrl,
+        'profileData.id': existing.profileData.id,
+        'profileData.avatar': existing.profileData.avatar
+      };
+    }
+
+    if (publishApproved && (
+      existing.profileData?.portfolioCreationConsent !== true ||
+      existing.profileData?.portfolioVisibility !== 'public'
+    )) {
+      item.publicationUpdate = {
+        'profileData.portfolioCreationConsent': true,
+        'profileData.portfolioVisibility': 'public'
+      };
+      item.publicationGuard = {
+        'profileData.portfolioCreationConsent': Object.hasOwn(existing.profileData || {}, 'portfolioCreationConsent')
+          ? existing.profileData.portfolioCreationConsent
+          : { $exists: false },
+        'profileData.portfolioVisibility': Object.hasOwn(existing.profileData || {}, 'portfolioVisibility')
+          ? existing.profileData.portfolioVisibility
+          : { $exists: false }
+      };
+    }
+
+    return item;
   });
 }
 
-export async function runFoundingArtistMigration(users, documents, { dryRun = false } = {}) {
+export async function runFoundingArtistMigration(users, documents, { dryRun = false, publishApproved = false } = {}) {
   const identities = documents.flatMap((document) => [
     ...IDENTITY_FIELDS.map((field) => ({ [field]: document[field] })),
     { [USERNAME_FIELD]: document.username }
@@ -283,39 +300,61 @@ export async function runFoundingArtistMigration(users, documents, { dryRun = fa
       name: 1,
       photoUrl: 1,
       'profileData.id': 1,
-      'profileData.avatar': 1
+      'profileData.avatar': 1,
+      'profileData.portfolioCreationConsent': 1,
+      'profileData.portfolioVisibility': 1
     } }
   ).toArray();
-  const plan = planFoundingArtistMigration(documents, existingUsers);
+  const plan = planFoundingArtistMigration(documents, existingUsers, { publishApproved });
 
   if (dryRun || plan.some((item) => item.action === 'reject')) {
-    return { plan, inserted: 0, updatedUsernames: 0 };
+    return { plan, inserted: 0, updatedUsernames: 0, published: 0 };
   }
 
   let inserted = 0;
   let updatedUsernames = 0;
+  let published = 0;
   for (const item of plan) {
     try {
       if (item.action === 'insert') {
-        await users.insertOne(item.document);
+        const document = publishApproved
+          ? {
+            ...item.document,
+            profileData: {
+              ...item.document.profileData,
+              portfolioCreationConsent: true,
+              portfolioVisibility: 'public'
+            }
+          }
+          : item.document;
+        await users.insertOne(document);
         inserted += 1;
-      } else if (item.usernameUpdate) {
+        if (publishApproved) published += 1;
+      } else if (item.usernameUpdate || item.publicationUpdate) {
+        const update = {
+          ...(item.usernameUpdate ? { username: item.usernameUpdate } : {}),
+          ...(item.publicationUpdate || {})
+        };
         const result = await users.updateOne(
           {
             _id: item.document._id,
             firebaseUid: item.document.firebaseUid,
             email: item.document.email,
             ...item.updateGuard,
-            $or: [{ username: { $exists: false } }, { username: null }]
+            ...(item.usernameUpdate
+              ? { $or: [{ username: { $exists: false } }, { username: null }] }
+              : { username: item.existingUsername }),
+            ...(item.publicationGuard || {})
           },
-          { $set: { username: item.usernameUpdate } }
+          { $set: update }
         );
         if (result.matchedCount !== 1) {
           throw new Error(
             `Verified founding profile ${item.document.username} changed during migration; refusing update`
           );
         }
-        updatedUsernames += 1;
+        if (item.usernameUpdate) updatedUsernames += 1;
+        if (item.publicationUpdate) published += 1;
       }
     } catch (error) {
       if (error?.code === 11000) {
@@ -328,5 +367,5 @@ export async function runFoundingArtistMigration(users, documents, { dryRun = fa
     }
   }
 
-  return { plan, inserted, updatedUsernames };
+  return { plan, inserted, updatedUsernames, published };
 }

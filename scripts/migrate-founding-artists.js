@@ -7,9 +7,10 @@ import {
 
 const DATABASE_NAME = process.env.MONGODB_DATABASE || 'musician_app';
 const dryRun = process.argv.includes('--dry-run');
+const publishApproved = process.argv.includes('--publish-approved');
 
-function printPlan(plan, isDryRun) {
-  const rows = plan.map(({ action, document, existingUsername, usernameUpdate, reason }) => ({
+function printPlan(plan, isDryRun, shouldPublish) {
+  const rows = plan.map(({ action, document, existingUsername, usernameUpdate, publicationUpdate, reason }) => ({
     action: action === 'insert'
       ? isDryRun ? 'would insert' : 'inserted'
       : action === 'existing' ? 'existing founding artist' : 'rejected',
@@ -18,15 +19,22 @@ function printPlan(plan, isDryRun) {
     usernameUpdate: usernameUpdate
       ? isDryRun ? `would set to ${usernameUpdate}` : `set to ${usernameUpdate}`
       : undefined,
+    publication: shouldPublish && (action === 'insert' || publicationUpdate)
+      ? isDryRun ? 'would publish' : 'published'
+      : undefined,
     name: document.name,
     reason: reason || undefined
   }));
+  const profilesToPublish = plan.filter((item) =>
+    shouldPublish && (item.action === 'insert' || item.publicationUpdate)
+  ).length;
   const summary = {
     [isDryRun ? 'wouldInsert' : 'inserted']:
       plan.filter((item) => item.action === 'insert').length,
     existingFoundingArtists: plan.filter((item) => item.action === 'existing').length,
     [isDryRun ? 'usernamesToSet' : 'usernamesUpdated']:
       plan.filter((item) => item.usernameUpdate).length,
+    [isDryRun ? 'profilesToPublish' : 'profilesPublished']: profilesToPublish,
     rejected: plan.filter((item) => item.action === 'reject').length
   };
 
@@ -57,13 +65,13 @@ async function migrate() {
     }
 
     const users = database.collection('users');
-    const result = await runFoundingArtistMigration(users, documents, { dryRun });
-    printPlan(result.plan, dryRun);
+    const result = await runFoundingArtistMigration(users, documents, { dryRun, publishApproved });
+    printPlan(result.plan, dryRun, publishApproved);
 
     const rejected = result.plan.filter((item) => item.action === 'reject');
     if (rejected.length > 0) {
       if (!dryRun) {
-        throw new Error(`${rejected.length} identity collision(s); no documents were inserted.`);
+        throw new Error(`${rejected.length} identity collision(s); no profile records were changed.`);
       }
       console.log('Dry run complete; no database documents were written.');
       return;
@@ -77,7 +85,7 @@ async function migrate() {
     console.log(
       `Founding artist migration complete: ${result.inserted} inserted, ` +
       `${result.plan.filter((item) => item.action === 'existing').length} existing, ` +
-      `${result.updatedUsernames} usernames assigned.`
+      `${result.updatedUsernames} usernames assigned, ${result.published} profiles published.`
     );
   } finally {
     await client.close();

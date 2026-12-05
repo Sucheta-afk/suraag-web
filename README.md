@@ -69,10 +69,17 @@ Configure `MONGODB_URI` and `MONGODB_DATABASE` in `.env`; the database name defa
 npm run migrate:founding-artists -- --dry-run
 ```
 
-The dry run checks existing identities/usernames and reports every insert, skip, or rejection without writing. To perform the insert-only migration after reviewing that report:
+The dry run checks existing identities/usernames and reports every insert, skip, or rejection without writing. To import the profiles while leaving them unpublished:
 
 ```sh
 npm run migrate:founding-artists
 ```
 
-The migration does not create collections or indexes and never updates existing user documents. It omits publication consent and visibility entirely, so imported profiles remain unpublished until consent is obtained and approval is granted separately. Only contact and social values named in each profile's explicit `contact.publicDetails` permissions are retained. The backend public artist endpoint is `GET /api/public/artists/:slug`.
+All 26 founding profiles have been approved for public portfolios. Use the explicit `--publish-approved` option to set their publication flags on newly inserted records and verified existing imports. Review its dry run first:
+
+```sh
+npm run migrate:founding-artists -- --dry-run --publish-approved
+npm run migrate:founding-artists -- --publish-approved
+```
+
+The migration does not create collections or indexes. Existing records are changed only when their importer identity and source markers match; only publication flags and a missing username are updated. Only contact and social values named in each profile's explicit `contact.publicDetails` permissions are retained. The backend public artist endpoint is `GET /api/public/artists/:slug`.

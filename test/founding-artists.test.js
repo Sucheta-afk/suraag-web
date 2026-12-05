@@ -151,6 +151,82 @@ test('dry-run reports its plan without inserting or updating users', async () =>
   assert.equal(inserted, 0);
 });
 
+test('publishes approved profiles only when explicitly requested', async () => {
+  const [user] = mapFoundingArtistProfiles([INITIAL_MUSICIANS[0]]);
+  const privateInsertions = [];
+  const privateUsers = {
+    find() {
+      return { toArray: async () => [] };
+    },
+    async insertOne(document) {
+      privateInsertions.push(document);
+    }
+  };
+  await runFoundingArtistMigration(privateUsers, [user]);
+  assert.equal('portfolioCreationConsent' in privateInsertions[0].profileData, false);
+  assert.equal('portfolioVisibility' in privateInsertions[0].profileData, false);
+
+  const publicInsertions = [];
+  const publicUsers = {
+    find() {
+      return { toArray: async () => [] };
+    },
+    async insertOne(document) {
+      publicInsertions.push(document);
+    }
+  };
+  const result = await runFoundingArtistMigration(publicUsers, [user], { publishApproved: true });
+
+  assert.equal(result.published, 1);
+  assert.equal(publicInsertions[0].profileData.portfolioCreationConsent, true);
+  assert.equal(publicInsertions[0].profileData.portfolioVisibility, 'public');
+});
+
+test('publishes only verified existing profiles and reports publication in dry-run', async () => {
+  const [user] = mapFoundingArtistProfiles([INITIAL_MUSICIANS[0]]);
+  const stored = { ...user, profileData: { ...user.profileData } };
+  const updates = [];
+  const users = {
+    find() {
+      return { toArray: async () => [{ ...stored, profileData: { ...stored.profileData } }] };
+    },
+    async updateOne(filter, update) {
+      updates.push({ filter, update });
+      for (const [path, value] of Object.entries(update.$set)) {
+        const [root, field] = path.split('.');
+        if (root === 'profileData') stored.profileData[field] = value;
+        else stored[root] = value;
+      }
+      return { matchedCount: 1 };
+    },
+    async insertOne() {
+      assert.fail('A verified existing profile must not be reinserted');
+    }
+  };
+
+  const dryRun = await runFoundingArtistMigration(users, [user], {
+    dryRun: true,
+    publishApproved: true
+  });
+  assert.equal(dryRun.plan[0].publicationUpdate['profileData.portfolioVisibility'], 'public');
+  assert.equal(dryRun.published, 0);
+  assert.equal(updates.length, 0);
+  assert.equal(stored.profileData.portfolioVisibility, undefined);
+
+  const result = await runFoundingArtistMigration(users, [user], { publishApproved: true });
+  assert.equal(result.published, 1);
+  assert.deepEqual(updates[0].update, {
+    $set: {
+      'profileData.portfolioCreationConsent': true,
+      'profileData.portfolioVisibility': 'public'
+    }
+  });
+  assert.deepEqual(updates[0].filter['profileData.portfolioCreationConsent'], { $exists: false });
+  assert.deepEqual(updates[0].filter['profileData.portfolioVisibility'], { $exists: false });
+  assert.equal(stored.profileData.portfolioCreationConsent, true);
+  assert.equal(stored.profileData.portfolioVisibility, 'public');
+});
+
 test('inserts once, then recognizes the exact profile on a rerun', async () => {
   const [user] = mapFoundingArtistProfiles([INITIAL_MUSICIANS[0]]);
   const stored = [];
