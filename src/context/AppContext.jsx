@@ -9,6 +9,7 @@ import {
 } from '../data/mockData';
 import { audioEngine } from '../utils/audioEngine';
 import { artistSlug } from '../utils/artistSlug';
+import { artistProfileUrl } from '../utils/artistProfileUrl';
 
 const AppContext = createContext();
 const DISABLED_TABS = new Set(['network', 'gigs', 'messages', 'notifications']);
@@ -484,7 +485,7 @@ export function AppProvider({ children }) {
   // Open the public artist page.
   const viewProfile = (musicianId) => {
     const musician = musicians.find(item => item.id === musicianId);
-    if (musician) window.location.assign(`/${artistSlug(musician)}`);
+    if (musician) window.location.assign(artistProfileUrl(artistSlug(musician), window.location.origin));
   };
 
   return (

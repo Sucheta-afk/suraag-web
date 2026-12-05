@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { artistSlug } from '../utils/artistSlug';
+import { artistProfileUrl } from '../utils/artistProfileUrl';
 import './ArtistProfile.css';
 
 const notes = ['\u266a', '\u266b', '\u266c', '\u2669'];
@@ -39,9 +39,10 @@ export default function PublicArtistPage({ artist }) {
   const [showFullProfile, setShowFullProfile] = useState(false);
   const [cardBlobReady, setCardBlobReady] = useState(false);
   const cardBlobRef = useRef(null);
-  const slug = artistSlug(artist);
+  const slug = artist.username;
   const name = artist.stageName || artist.name;
-  const url = `${window.location.origin}/${slug}`;
+  const websiteBaseUrl = window.location.origin;
+  const url = artistProfileUrl(slug, websiteBaseUrl);
   const tracks = artist.audioTracks || [];
   const skills = artist.specialisations || (artist.skills || []).map(skill => skill.name);
   const profileGenreItems = getUniqueItems([...(artist.instruments || []), ...skills]);
@@ -63,6 +64,8 @@ export default function PublicArtistPage({ artist }) {
   ];
   const statement = artist.artistStatement || artist.musicalIdentity || artist.headline;
   const bio = Array.isArray(artist.bio) ? artist.bio : artist.bio ? [artist.bio] : [];
+  const metaDescription = String(bio.join(' ') || statement || `Discover ${name}'s artistry on Suraag.`).slice(0, 300);
+  const previewImage = artist.avatar || new URL('/suraag-banner.jpg', websiteBaseUrl).toString();
   const availability = artist.availability || (artist.openToGigs ? `Open to ${artist.gigTypes?.join(', ') || 'concerts and collaborations'}.` : '');
   const floatingNotes = useMemo(() => Array.from({ length: window.innerWidth < 700 ? 14 : 26 }, (_, index) => ({
     id: index, glyph: notes[index % notes.length], x: `${Math.random() * 96}%`, size: `${20 + Math.random() * 44}px`,
@@ -71,9 +74,7 @@ export default function PublicArtistPage({ artist }) {
   })), []);
 
   useEffect(() => {
-    document.title = `${name} | ${artist.primaryRole} — Suraag`;
-
-    const bannerAbsoluteUrl = `${window.location.origin}/suraag-banner.jpg`;
+    document.title = `${name} | Suraag`;
     const setMeta = (attr, key, val) => {
       let el = document.querySelector(`meta[${attr}="${key}"]`);
       if (!el) {
@@ -84,20 +85,25 @@ export default function PublicArtistPage({ artist }) {
       el.setAttribute('content', val);
     };
 
-    setMeta('property', 'og:title', `${name} — ${artist.primaryRole} on Suraag`);
-    setMeta('property', 'og:description', statement || `Discover ${name}'s classical recordings, lineage, and artistry on Suraag.`);
-    setMeta('property', 'og:image', bannerAbsoluteUrl);
-    setMeta('property', 'og:image:secure_url', bannerAbsoluteUrl);
-    setMeta('property', 'og:image:type', 'image/jpeg');
-    setMeta('property', 'og:image:width', '1024');
-    setMeta('property', 'og:image:height', '682');
+    setMeta('property', 'og:title', `${name} | Suraag`);
+    setMeta('property', 'og:description', metaDescription);
+    setMeta('name', 'description', metaDescription);
+    setMeta('property', 'og:image', previewImage);
+    setMeta('property', 'og:image:secure_url', previewImage);
     setMeta('property', 'og:image:alt', `${name} on Suraag`);
     setMeta('property', 'og:url', url);
     setMeta('name', 'twitter:card', 'summary_large_image');
-    setMeta('name', 'twitter:title', `${name} — ${artist.primaryRole} on Suraag`);
-    setMeta('name', 'twitter:description', statement || `Discover ${name}'s artistry on Suraag.`);
-    setMeta('name', 'twitter:image', bannerAbsoluteUrl);
-  }, [name, artist.primaryRole, statement, url]);
+    setMeta('name', 'twitter:title', `${name} | Suraag`);
+    setMeta('name', 'twitter:description', metaDescription);
+    setMeta('name', 'twitter:image', previewImage);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', url);
+  }, [name, metaDescription, previewImage, url]);
 
   useEffect(() => {
     const qr = document.getElementById('qr');

@@ -5,13 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-og-stubs.cjs && vite build",
+    "build": "vite build",
     "preview": "vite preview",
-    "og:stubs": "node scripts/generate-og-stubs.cjs"
+    "test": "node --test",
+    "preview:founding-artists": "node scripts/preview-founding-artists.js",
+    "migrate:founding-artists": "node scripts/migrate-founding-artists.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "html2canvas": "^1.4.1",
     "lucide-react": "^1.16.0",
+    "mongodb": "^7.10.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
