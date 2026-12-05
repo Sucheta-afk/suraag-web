@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import SidebarNav from './components/SidebarNav';
 import TopHeader from './components/TopHeader';
@@ -16,24 +16,18 @@ import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
 import NotificationsPage from './pages/NotificationsPage';
 import PublicArtistPage from './pages/PublicArtistPage';
-import { artistSlug } from './utils/artistSlug';
 
 import { CheckCircle, Info } from 'lucide-react';
 
 function MainLayout() {
-  const { activeTab, currentTrack, toastMessage, musicians } = useApp();
-  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-  if (path) {
-    const artist = musicians.find(m => artistSlug(m) === path);
-    if (artist) return <PublicArtistPage artist={artist} />;
-    return (
-      <main className="grid min-h-screen place-items-center bg-[#F8EFDF] px-6 text-center text-[#422315]">
-        <div>
-          <h1 className="font-serif text-3xl font-bold">Artist Profile Not Found</h1>
-          <p className="mt-2 text-[#7d6148] text-sm">This artist profile may have moved or is not published.</p>
-        </div>
-      </main>
-    );
+  const { activeTab, currentTrack, toastMessage } = useApp();
+  const pathSegments = window.location.pathname.split('/').filter(Boolean);
+  if (pathSegments[0] === 'artist' && pathSegments.length === 2) {
+    return <PublicArtistRoute slug={pathSegments[1]} />;
+  }
+  if (pathSegments.length === 1) {
+    const legacySlug = pathSegments[0].replace(/\.html$/i, '');
+    return <PublicArtistRoute slug={legacySlug} />;
   }
 
   return (
@@ -103,6 +97,82 @@ function MainLayout() {
       <MobileBottomNav />
 
     </div>
+  );
+}
+
+function PublicArtistRoute({ slug }) {
+  const [artist, setArtist] = useState(null);
+  const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState(false);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    setArtist(null);
+    setError('');
+    setNotFound(false);
+
+    async function loadArtist() {
+      try {
+        const response = await fetch(`/api/public/artists/${encodeURIComponent(slug)}`, {
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        const contentType = response.headers.get('content-type') || '';
+
+        if (!contentType.includes('application/json')) {
+          throw new Error('The artist API is unavailable. Check the backend API configuration.');
+        }
+
+        const result = await response.json();
+        if (response.status === 404) {
+          if (active) setNotFound(true);
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result?.error || `Artist request failed (${response.status})`);
+        }
+        if (active) setArtist(result);
+      } catch (loadError) {
+        if (active && loadError?.name !== 'AbortError') {
+          setError(loadError instanceof Error ? loadError.message : 'Unable to load artist profile.');
+        }
+      }
+    }
+
+    loadArtist();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [slug, retry]);
+
+  if (artist) return <PublicArtistPage artist={artist} />;
+
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#F8EFDF] px-6 text-center text-[#422315]">
+      <div>
+        <h1 className="font-serif text-3xl font-bold" aria-live="polite">
+          {notFound ? 'Artist Profile Not Found' : error ? 'Artist Profile Unavailable' : 'Loading Artist Profile'}
+        </h1>
+        <p className="mt-2 text-[#7d6148] text-sm">
+          {notFound
+            ? 'This artist profile may have moved or is not published.'
+            : error || 'Please wait while the artist profile loads.'}
+        </p>
+        {error && (
+          <button
+            type="button"
+            className="mt-4 rounded-full border border-[#7d6148] px-4 py-2 text-sm font-semibold"
+            onClick={() => setRetry(value => value + 1)}
+          >
+            Try again
+          </button>
+        )}
+      </div>
+    </main>
   );
 }
 

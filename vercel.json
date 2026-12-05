@@ -21,6 +21,17 @@
   ],
   "rewrites": [
     {
+      "source": "/artist/:slug",
+      "destination": "/api/profile-preview?slug=:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Twitterbot|LinkedInBot|TelegramBot|Discordbot).*"
+        }
+      ]
+    },
+    {
       "source": "/:slug",
       "destination": "/api/profile-preview?slug=:slug",
       "has": [
@@ -31,6 +42,7 @@
         }
       ]
     },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/artist/:slug", "destination": "/index.html" },
+    { "source": "/:slug", "destination": "/index.html" }
   ]
 }

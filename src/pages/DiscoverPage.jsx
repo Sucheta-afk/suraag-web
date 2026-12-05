@@ -10,11 +10,12 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { artistSlug } from '../utils/artistSlug';
+import { artistProfileUrl } from '../utils/artistProfileUrl';
 
 const FOUNDING_ARTIST_LIMIT = 30;
 
 function ArtistCard({ musician, isOwn, connectionStatus, toggleConnection, playTrack, currentTrack, isPlaying }) {
-  const profileUrl = `/${artistSlug(musician)}`;
+  const profileUrl = artistProfileUrl(artistSlug(musician), window.location.origin);
   const whatsappNumber = musician.contact?.publicDetails?.includes('whatsapp')
     ? String(musician.contact.whatsapp || '').replace(/\D/g, '')
     : '';

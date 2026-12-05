@@ -49,10 +49,37 @@ The application is running live at:
 - High-profile royal wedding Sangeet orchestras in Udaipur
 - Multi-city Classical Fusion tours
 
-## Vercel deployment freshness
+## Public artist profiles and social previews
 
-`vercel.json` disables caching for app routes, HTML, API responses, and public files so browsers and the CDN do not retain stale deploy content. Vite's fingerprinted `/assets/` build files remain cached as immutable for one year. The profile-preview API also sends `no-store` directly.
+Public portfolios use the reusable root-level route `/<username>`, where `username` is the canonical lowercase MongoDB username. Artist cards and profile-sharing links use that same username. `/artist/:slug` remains supported as an alternate route. The React app calls its Vercel API function at `/api/public/artists/:slug`; that function reads the existing MongoDB Atlas `users` collection and returns only explicitly published profiles (`profileData.portfolioCreationConsent: true` and `profileData.portfolioVisibility: "public"`). Missing or unpublished profiles return 404; database failures return 503. Registration alone does not publish a profile.
 
-Artist demo data is stored in `localStorage` under the Vercel Git commit SHA. A new commit therefore loads the latest bundled profile data, while edits remain available during reloads of the same deployment. Local development uses a stable `local` key.
+Add `MONGODB_URI` and, if needed, `MONGODB_DATABASE` to the Vercel project environment variables for the deployments that serve the app. `MONGODB_DATABASE` defaults to `musician_app`. Keep the Atlas connection string server-side; do not prefix it with `VITE_`. Ensure the Atlas network access policy allows connections from the Vercel functions.
 
-After deploying, check response headers with `curl.exe -I https://suraag-web.vercel.app/v-sreenidhe` and `curl.exe -I -H "User-Agent: Twitterbot" https://suraag-web.vercel.app/v-sreenidhe`. Both should include a no-store `Cache-Control` directive. For an asset URL under `/assets/` copied from the page source, expect `public, max-age=31536000, immutable`.
+Social crawlers receive server-rendered Open Graph and Twitter metadata fetched from MongoDB Atlas, including the artist name, bio, and profile photo. Human visitors receive the existing React artist portfolio design. Requests and responses use `no-store`, so profile changes and newly published profiles are reflected without a GitHub commit or Vercel deployment. Social networks may still cache previews independently; use their URL inspection/rescrape tools after changing a profile.
+
+Vercel sends `/:username` and `/artist/:slug` to the metadata function only for known social crawler user agents; normal visitors receive the SPA and the existing dynamic portfolio component. `vercel.json` disables caching for HTML and API responses; fingerprinted Vite assets remain immutable.
+
+## Founding artist migration
+
+The founding artist migration imports the 26 Cloudinary-backed profiles from `src/data/mockData.js` into the existing MongoDB Atlas `users` collection. It follows the `mockdata:<source-id>` identity convention, creates reserved `@profiles.suraag.invalid` addresses, and stores extended artist details under `profileData`.
+
+Configure `MONGODB_URI` and `MONGODB_DATABASE` in `.env`; the database name defaults to `musician_app`. Run a read-only collision check before importing:
+
+```sh
+npm run migrate:founding-artists -- --dry-run
+```
+
+The dry run checks existing identities/usernames and reports every insert, skip, or rejection without writing. To import the profiles while leaving them unpublished:
+
+```sh
+npm run migrate:founding-artists
+```
+
+All 26 founding profiles have been approved for public portfolios. Use the explicit `--publish-approved` option to set their publication flags on newly inserted records and verified existing imports. Review its dry run first:
+
+```sh
+npm run migrate:founding-artists -- --dry-run --publish-approved
+npm run migrate:founding-artists -- --publish-approved
+```
+
+The migration does not create collections or indexes. Existing records are changed only when their importer identity and source markers match; only publication flags and a missing username are updated. Only contact and social values named in each profile's explicit `contact.publicDetails` permissions are retained. The Vercel public artist endpoint is `GET /api/public/artists/:slug`.

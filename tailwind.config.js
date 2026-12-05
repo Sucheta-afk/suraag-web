@@ -20,7 +20,7 @@ export default {
           900: '#422315',
           950: '#422315',
         },
-        // Suraag.in brand palette
+        // Suraag brand palette
         cream: {
           50: '#fdfbf7',
           100: '#F8EFDF', // warm ivory / main app background
