@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { INITIAL_MUSICIANS } from '../src/data/mockData.js';
 import {
   buildFoundingArtistDocuments,
@@ -448,6 +449,14 @@ test('social preview URLs use the active Vercel host', () => {
     url: '/api/profile-preview?slug=artist',
     headers: { host: 'localhost:3000' }
   }), 'http://localhost:3000');
+});
+
+test('Vercel SPA fallbacks do not rewrite API paths to the homepage', () => {
+  const { rewrites } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+
+  assert.equal(rewrites.some(rule => rule.source === '/(.*)' && rule.destination === '/index.html'), false);
+  assert.ok(rewrites.some(rule => rule.source === '/:slug' && rule.destination === '/index.html'));
+  assert.ok(rewrites.some(rule => rule.source === '/artist/:slug' && rule.destination === '/index.html'));
 });
 
 test('public artist proxy calls the configured backend without caching', async () => {
