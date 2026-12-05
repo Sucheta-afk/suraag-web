@@ -51,17 +51,17 @@ The application is running live at:
 
 ## Public artist profiles and social previews
 
-Public portfolios use the reusable root-level route `/<username>`, where `username` is the canonical lowercase MongoDB username. Artist cards and profile-sharing links use that same username. `/artist/:slug` remains supported as an alternate route. The React app calls its Vercel API proxy at `/api/public/artists/:slug`; the proxy requests `GET {BACKEND_API_URL}/api/public/artists/:slug` from the deployed Suraag backend. The backend remains responsible for reading the MongoDB `users` collection and only returns explicitly published profiles (`profileData.portfolioCreationConsent: true` and `profileData.portfolioVisibility: "public"`). Missing or unpublished profiles return 404; service failures return 503. Registration alone does not publish a profile.
+Public portfolios use the reusable root-level route `/<username>`, where `username` is the canonical lowercase MongoDB username. Artist cards and profile-sharing links use that same username. `/artist/:slug` remains supported as an alternate route. The React app calls its Vercel API function at `/api/public/artists/:slug`; that function reads the existing MongoDB Atlas `users` collection and returns only explicitly published profiles (`profileData.portfolioCreationConsent: true` and `profileData.portfolioVisibility: "public"`). Missing or unpublished profiles return 404; database failures return 503. Registration alone does not publish a profile.
 
-Set the server-side Vercel environment variable `BACKEND_API_URL` to your backend origin. Do not prefix it with `VITE_`: it is only read by Vercel functions and is never bundled into browser code. MongoDB credentials are not required by the public profile route.
+Add `MONGODB_URI` and, if needed, `MONGODB_DATABASE` to the Vercel project environment variables for the deployments that serve the app. `MONGODB_DATABASE` defaults to `musician_app`. Keep the Atlas connection string server-side; do not prefix it with `VITE_`. Ensure the Atlas network access policy allows connections from the Vercel functions.
 
-Social crawlers receive server-rendered Open Graph and Twitter metadata fetched through the same backend endpoint, including the artist name, bio, and profile photo. Human visitors receive the existing React artist portfolio design. Requests and responses use `no-store`, so profile changes and newly published profiles are reflected without a GitHub commit or Vercel deployment. Social networks may still cache previews independently; use their URL inspection/rescrape tools after changing a profile.
+Social crawlers receive server-rendered Open Graph and Twitter metadata fetched from MongoDB Atlas, including the artist name, bio, and profile photo. Human visitors receive the existing React artist portfolio design. Requests and responses use `no-store`, so profile changes and newly published profiles are reflected without a GitHub commit or Vercel deployment. Social networks may still cache previews independently; use their URL inspection/rescrape tools after changing a profile.
 
 Vercel sends `/:username` and `/artist/:slug` to the metadata function only for known social crawler user agents; normal visitors receive the SPA and the existing dynamic portfolio component. `vercel.json` disables caching for HTML and API responses; fingerprinted Vite assets remain immutable.
 
 ## Founding artist migration
 
-The founding artist migration imports the 26 Cloudinary-backed profiles from `src/data/mockData.js` into the backend's existing MongoDB `users` collection. It follows the backend's `mockdata:<source-id>` identity convention, creates reserved `@profiles.suraag.invalid` addresses, and stores extended artist details under `profileData`.
+The founding artist migration imports the 26 Cloudinary-backed profiles from `src/data/mockData.js` into the existing MongoDB Atlas `users` collection. It follows the `mockdata:<source-id>` identity convention, creates reserved `@profiles.suraag.invalid` addresses, and stores extended artist details under `profileData`.
 
 Configure `MONGODB_URI` and `MONGODB_DATABASE` in `.env`; the database name defaults to `musician_app`. Run a read-only collision check before importing:
 
@@ -82,4 +82,4 @@ npm run migrate:founding-artists -- --dry-run --publish-approved
 npm run migrate:founding-artists -- --publish-approved
 ```
 
-The migration does not create collections or indexes. Existing records are changed only when their importer identity and source markers match; only publication flags and a missing username are updated. Only contact and social values named in each profile's explicit `contact.publicDetails` permissions are retained. The backend public artist endpoint is `GET /api/public/artists/:slug`.
+The migration does not create collections or indexes. Existing records are changed only when their importer identity and source markers match; only publication flags and a missing username are updated. Only contact and social values named in each profile's explicit `contact.publicDetails` permissions are retained. The Vercel public artist endpoint is `GET /api/public/artists/:slug`.

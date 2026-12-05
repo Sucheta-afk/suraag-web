@@ -1,4 +1,4 @@
-import { fetchPublicArtist } from '../src/server/backendPublicArtist.js';
+import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 
 function escapeHtml(value) {
@@ -99,7 +99,7 @@ export default async function handler(request, response) {
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
     return response.status(200).send(buildArtistPreviewHtml(artist, websiteBaseUrl(request)));
   } catch (error) {
-    console.error('Unable to fetch public artist preview from backend:', error);
+    console.error('Unable to fetch public artist preview from MongoDB:', error);
     return sendUnavailable(response, 503, 'Artist profile is temporarily unavailable');
   }
 }

@@ -17,7 +17,7 @@ import {
 } from '../src/server/publicArtist.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 import { artistSlug } from '../src/utils/artistSlug.js';
-import { fetchPublicArtist } from '../src/server/backendPublicArtist.js';
+import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
 
 test('maps all 26 Cloudinary founding artists to backend user documents', () => {
@@ -459,31 +459,50 @@ test('Vercel SPA fallbacks do not rewrite API paths to the homepage', () => {
   assert.ok(rewrites.some(rule => rule.source === '/artist/:slug' && rule.destination === '/index.html'));
 });
 
-test('public artist proxy calls the configured backend without caching', async () => {
-  const previousBackendUrl = process.env.BACKEND_API_URL;
-  const previousFetch = globalThis.fetch;
-  let requestUrl;
-  let requestOptions;
-  process.env.BACKEND_API_URL = 'https://backend.example.test';
-  globalThis.fetch = async (url, options) => {
-    requestUrl = url.toString();
-    requestOptions = options;
-    return {
-      status: 200,
-      headers: { get: () => 'application/json; charset=utf-8' },
-      json: async () => ({ username: 'canonical-artist' })
-    };
+test('public artist service reads and serializes a published MongoDB profile', async () => {
+  let lookup;
+  const database = {
+    collection(name) {
+      assert.equal(name, 'users');
+      return {
+        async findOne(query, options) {
+          lookup = { query, options };
+          return {
+            username: 'canonical-artist',
+            profileData: {
+              portfolioCreationConsent: true,
+              portfolioVisibility: 'public',
+              stageName: 'Canonical Artist',
+              bio: 'A public artist bio'
+            }
+          };
+        }
+      };
+    }
   };
 
-  try {
-    const result = await fetchPublicArtist('canonical-artist');
-    assert.equal(requestUrl, 'https://backend.example.test/api/public/artists/canonical-artist');
-    assert.equal(requestOptions.cache, 'no-store');
-    assert.equal(requestOptions.headers.Accept, 'application/json');
-    assert.deepEqual(result, { status: 200, body: { username: 'canonical-artist' } });
-  } finally {
-    if (previousBackendUrl === undefined) delete process.env.BACKEND_API_URL;
-    else process.env.BACKEND_API_URL = previousBackendUrl;
-    globalThis.fetch = previousFetch;
-  }
+  const result = await fetchPublicArtist('canonical-artist', database);
+
+  assert.equal(result.status, 200);
+  assert.equal(result.body.username, 'canonical-artist');
+  assert.equal(result.body.name, 'Canonical Artist');
+  assert.deepEqual(lookup.query, publicArtistLookup('canonical-artist'));
+  assert.deepEqual(lookup.options.projection, PUBLIC_ARTIST_PROJECTION);
+});
+
+test('public artist service returns 404 for missing or unpublished profiles', async () => {
+  const database = {
+    collection() {
+      return { findOne: async () => null };
+    }
+  };
+
+  assert.deepEqual(await fetchPublicArtist('missing-artist', database), {
+    status: 404,
+    body: { error: 'Artist profile not found or not published' }
+  });
+  assert.deepEqual(await fetchPublicArtist('../invalid', database), {
+    status: 404,
+    body: { error: 'Artist profile not found' }
+  });
 });

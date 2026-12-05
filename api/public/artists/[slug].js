@@ -1,4 +1,4 @@
-import { fetchPublicArtist } from '../../../src/server/backendPublicArtist.js';
+import { fetchPublicArtist } from '../../../src/server/publicArtistService.js';
 
 export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
@@ -12,7 +12,7 @@ export default async function handler(request, response) {
     const result = await fetchPublicArtist(request.query.slug);
     return response.status(result.status).json(result.body);
   } catch (error) {
-    console.error('Unable to retrieve public artist profile from backend:', error);
+    console.error('Unable to retrieve public artist profile from MongoDB:', error);
     return response.status(503).json({ error: 'Artist service is unavailable' });
   }
 }
