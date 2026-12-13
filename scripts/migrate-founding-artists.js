@@ -19,14 +19,20 @@ function printPlan(plan, isDryRun, shouldPublish) {
     usernameUpdate: usernameUpdate
       ? isDryRun ? `would set to ${usernameUpdate}` : `set to ${usernameUpdate}`
       : undefined,
-    publication: shouldPublish && (action === 'insert' || publicationUpdate)
+    publication: (shouldPublish || (
+      document.profileData?.portfolioCreationConsent === true &&
+      document.profileData?.portfolioVisibility === 'public'
+    )) && (action === 'insert' || publicationUpdate)
       ? isDryRun ? 'would publish' : 'published'
       : undefined,
     name: document.name,
     reason: reason || undefined
   }));
   const profilesToPublish = plan.filter((item) =>
-    shouldPublish && (item.action === 'insert' || item.publicationUpdate)
+    (shouldPublish || (
+      item.document.profileData?.portfolioCreationConsent === true &&
+      item.document.profileData?.portfolioVisibility === 'public'
+    )) && (item.action === 'insert' || item.publicationUpdate)
   ).length;
   const summary = {
     [isDryRun ? 'wouldInsert' : 'inserted']:

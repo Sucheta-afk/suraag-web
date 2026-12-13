@@ -61,7 +61,7 @@ Vercel sends `/:username` and `/artist/:slug` to the metadata function only for 
 
 ## Founding artist migration
 
-The founding artist migration imports the 26 Cloudinary-backed profiles from `src/data/mockData.js` into the existing MongoDB Atlas `users` collection. It follows the `mockdata:<source-id>` identity convention, creates reserved `@profiles.suraag.invalid` addresses, and stores extended artist details under `profileData`.
+The home page displays all 30 founding artist cards. The migration imports the 28 profiles marked for import from `src/data/mockData.js`; two already-public MongoDB profiles are included for the cards but are not re-imported. Imported profiles follow the `mockdata:<source-id>` identity convention, use reserved `@profiles.suraag.invalid` addresses, and store extended artist details under `profileData`.
 
 Configure `MONGODB_URI` and `MONGODB_DATABASE` in `.env`; the database name defaults to `musician_app`. Run a read-only collision check before importing:
 
@@ -75,7 +75,7 @@ The dry run checks existing identities/usernames and reports every insert, skip,
 npm run migrate:founding-artists
 ```
 
-All 26 founding profiles have been approved for public portfolios. Use the explicit `--publish-approved` option to set their publication flags on newly inserted records and verified existing imports. Review its dry run first:
+Profiles with `portfolioConsent.approved: true` are published during import. The explicit `--publish-approved` option sets publication flags on all newly inserted records and verified existing imports; use it only after confirming approval for the entire founding-artist batch. Review its dry run first:
 
 ```sh
 npm run migrate:founding-artists -- --dry-run --publish-approved

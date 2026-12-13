@@ -49,6 +49,7 @@ export default function PublicArtistPage({ artist }) {
   const uniqueGenres = getUniqueItems(artist.genres || []);
   const training = artist.musicalTraining;
   const publicEmail = artist.contact?.publicDetails?.includes('email') ? artist.contact.email : null;
+  const publicPhone = artist.contact?.publicDetails?.includes('phone') ? artist.contact.phone : null;
   const publicWhatsApp = artist.contact?.publicDetails?.includes('whatsapp')
     ? String(artist.contact.whatsapp || '').replace(/\D/g, '')
     : '';
@@ -475,7 +476,7 @@ export default function PublicArtistPage({ artist }) {
             {!!portfolio.length && <div className="sec"><h2>Performances and recordings<small className="hi" lang="hi">पेशकश</small></h2><div className="work">{portfolio.map((item, i) => <a href={item.href || '#'} key={`${item.title}-${i}`} onClick={item.href ? undefined : event => event.preventDefault()}><b>{item.title}</b><span>{item.subtitle}</span></a>)}</div></div>}
             {!!uniqueGenres.length && <div className="sec"><h2>Genres<small className="hi" lang="hi">हुनर</small></h2><ul className="chips">{uniqueGenres.map(genre => <li key={genre}>{genre}</li>)}</ul></div>}
             {!!artist.achievements?.length && <div className="sec"><h2>Achievements<small className="hi" lang="hi">पुरस्कार</small></h2><div>{artist.achievements.map(item => <p key={item}>{item}</p>)}</div></div>}
-            {(availability || publicEmail || publicWhatsApp || socialLinks.length > 0) && <div className="sec"><h2>Collaborate<small className="hi" lang="hi">संगति</small></h2><div className="flex flex-col justify-center">{availability && <p>{availability}</p>}<div className="share social-links">{publicEmail && <a className="btn" href={`mailto:${publicEmail}`}>Email {publicEmail}</a>}{publicWhatsApp && <a className="btn" href={`https://wa.me/${publicWhatsApp}`} target="_blank" rel="noopener noreferrer">WhatsApp DM</a>}{socialLinks.map(link => <a className="btn" href={link.url || link.u} key={link.name || link.n} target="_blank" rel="noreferrer">{link.name || link.n}</a>)}</div></div></div>}
+            {(availability || publicEmail || publicPhone || publicWhatsApp || socialLinks.length > 0) && <div className="sec"><h2>Collaborate<small className="hi" lang="hi">संगति</small></h2><div className="flex flex-col justify-center">{availability && <p>{availability}</p>}<div className="share social-links">{publicEmail && <a className="btn" href={`mailto:${publicEmail}`}>Email {publicEmail}</a>}{publicPhone && <a className="btn" href={`tel:${encodeURIComponent(publicPhone)}`}>Phone {publicPhone}</a>}{publicWhatsApp && <a className="btn" href={`https://wa.me/${publicWhatsApp}`} target="_blank" rel="noopener noreferrer">WhatsApp DM</a>}{socialLinks.map(link => <a className="btn" href={link.url || link.u} key={link.name || link.n} target="_blank" rel="noreferrer">{link.name || link.n}</a>)}</div></div></div>}
           </section>
         )}
       </main>

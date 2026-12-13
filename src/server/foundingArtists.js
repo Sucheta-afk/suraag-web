@@ -38,11 +38,17 @@ function asStrings(items) {
     : [];
 }
 
+function hasApprovedPublicPortfolio(document) {
+  return document.profileData?.portfolioCreationConsent === true &&
+    document.profileData?.portfolioVisibility === 'public';
+}
+
 function permittedProfileData(profile) {
   const profileData = { ...profile };
   delete profileData.portfolioConsent;
   delete profileData.portfolioCreationConsent;
   delete profileData.portfolioVisibility;
+  delete profileData.existingPublicProfile;
 
   const explicitPermissions = new Set(asStrings(profile.contact?.publicDetails));
   const publicContactFields = [];
@@ -150,7 +156,16 @@ export function mapFoundingArtistProfiles(profiles) {
         : null,
       headline: typeof profile.headline === 'string' ? profile.headline : null,
       location: typeof profile.location === 'string' ? profile.location : null,
-      profileData: permittedProfileData(profile),
+      profileData: {
+        ...permittedProfileData(profile),
+        ...(profile.portfolioConsent?.canCreatePortfolio === true &&
+        profile.portfolioConsent?.approved === true
+          ? {
+            portfolioCreationConsent: true,
+            portfolioVisibility: 'public'
+          }
+          : {})
+      },
       createdAt: now,
       updatedAt: now
     };
@@ -167,9 +182,11 @@ export function mapFoundingArtistProfiles(profiles) {
 }
 
 export function buildFoundingArtistDocuments(sourceProfiles = INITIAL_MUSICIANS) {
-  const candidates = sourceProfiles.filter((profile) => isCloudinaryAvatar(profile?.avatar));
-  if (candidates.length !== 26) {
-    throw new Error(`Expected exactly 26 Cloudinary founding artists; found ${candidates.length}`);
+  const candidates = sourceProfiles.filter((profile) =>
+    profile?.existingPublicProfile !== true && isCloudinaryAvatar(profile?.avatar)
+  );
+  if (candidates.length !== 28) {
+    throw new Error(`Expected exactly 28 Cloudinary founding artists; found ${candidates.length}`);
   }
   return mapFoundingArtistProfiles(candidates);
 }
@@ -263,7 +280,7 @@ export function planFoundingArtistMigration(documents, existingUsers, { publishA
       };
     }
 
-    if (publishApproved && (
+    if ((publishApproved || hasApprovedPublicPortfolio(document)) && (
       existing.profileData?.portfolioCreationConsent !== true ||
       existing.profileData?.portfolioVisibility !== 'public'
     )) {
@@ -317,7 +334,7 @@ export async function runFoundingArtistMigration(users, documents, { dryRun = fa
   for (const item of plan) {
     try {
       if (item.action === 'insert') {
-        const document = publishApproved
+        const document = publishApproved && !hasApprovedPublicPortfolio(item.document)
           ? {
             ...item.document,
             profileData: {
@@ -329,7 +346,7 @@ export async function runFoundingArtistMigration(users, documents, { dryRun = fa
           : item.document;
         await users.insertOne(document);
         inserted += 1;
-        if (publishApproved) published += 1;
+        if (hasApprovedPublicPortfolio(document)) published += 1;
       } else if (item.usernameUpdate || item.publicationUpdate) {
         const update = {
           ...(item.usernameUpdate ? { username: item.usernameUpdate } : {}),
