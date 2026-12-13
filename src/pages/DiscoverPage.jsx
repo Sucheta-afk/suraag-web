@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { INITIAL_MUSICIANS } from '../data/mockData';
 import {
   MapPin,
   Play,
@@ -12,9 +13,16 @@ import {
 import { artistSlug } from '../utils/artistSlug';
 import { artistProfileUrl } from '../utils/artistProfileUrl';
 
-const FOUNDING_ARTIST_LIMIT = 30;
+export const FOUNDING_ARTIST_LIMIT = 30;
 
-function ArtistCard({ musician, isOwn, connectionStatus, toggleConnection, playTrack, currentTrack, isPlaying }) {
+function ArtistCard({
+  musician,
+  isOwn,
+  playTrack,
+  currentTrack,
+  isPlaying,
+  solidBrownCover = false
+}) {
   const profileUrl = artistProfileUrl(artistSlug(musician), window.location.origin);
   const whatsappNumber = musician.contact?.publicDetails?.includes('whatsapp')
     ? String(musician.contact.whatsapp || '').replace(/\D/g, '')
@@ -25,13 +33,19 @@ function ArtistCard({ musician, isOwn, connectionStatus, toggleConnection, playT
   return (
     <div className="bg-white rounded-3xl overflow-hidden border border-[#E4D4BD] card-shadow hover:border-[#dfcbb7] transition flex flex-col justify-between">
       <div>
-        <div className="h-28 relative bg-gradient-to-r from-amber-950 via-warm-900 to-amber-900">
-          <img
-            src={musician.coverImage}
-            alt="Cover"
-            className="w-full h-full object-cover opacity-75"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div className={`h-28 relative ${solidBrownCover ? 'bg-[#422315]' : 'bg-gradient-to-r from-amber-950 via-warm-900 to-amber-900'}`}>
+          {!solidBrownCover && (
+            <>
+              {musician.coverImage && (
+                <img
+                  src={musician.coverImage}
+                  alt="Cover"
+                  className="w-full h-full object-cover opacity-75"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            </>
+          )}
           {musician.openToGigs && musician.showGigAvailabilityBadge !== false && (
             <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-300 shadow-sm flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -115,22 +129,41 @@ function ArtistCard({ musician, isOwn, connectionStatus, toggleConnection, playT
             WhatsApp DM
           </a>
         )}
-        {!isOwn && (
-          <button
-            onClick={() => toggleConnection(musician.id)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
-              connectionStatus === 'connected'
-                ? 'bg-[#e5d5c6] text-[#422315]'
-                : connectionStatus === 'pending'
-                ? 'bg-[#faedd8] text-amber-800'
-                : 'bg-amber-500 hover:bg-amber-400 text-[#422315] shadow-sm'
-            }`}
-          >
-            {connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'pending' ? 'Pending' : '+ Connect'}
-          </button>
-        )}
       </div>
     </div>
+  );
+}
+
+export function FoundingArtistCards({ artists, gridClass }) {
+  const {
+    musicians,
+    currentUser,
+    playTrack,
+    currentTrack,
+    isPlaying
+  } = useApp();
+  const currentProfiles = new Map(musicians.map(musician => [musician.id, musician]));
+  const foundingArtists = artists || INITIAL_MUSICIANS
+    .slice(0, FOUNDING_ARTIST_LIMIT)
+    .map(musician => currentProfiles.get(musician.id) || musician);
+
+  return (
+    <section className="space-y-4">
+      <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#422315]">Founding Artist Profiles</h2>
+      <div className={gridClass || 'grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}>
+        {foundingArtists.map(musician => (
+          <ArtistCard
+            key={musician.id}
+            musician={musician}
+            isOwn={musician.id === currentUser.id}
+            playTrack={playTrack}
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            solidBrownCover
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -139,8 +172,6 @@ export default function DiscoverPage() {
     musicians,
     currentUser,
     globalSearch,
-    connections,
-    toggleConnection,
     playTrack,
     currentTrack,
     isPlaying
@@ -218,23 +249,7 @@ export default function DiscoverPage() {
       ) : (
         <>
           {foundingArtists.length > 0 && (
-            <section className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#422315]">Founding Artist Profiles</h2>
-              <div className={artistGridClass}>
-                {foundingArtists.map(musician => (
-                  <ArtistCard
-                    key={musician.id}
-                    musician={musician}
-                    isOwn={musician.id === currentUser.id}
-                    connectionStatus={connections[musician.id] || 'none'}
-                    toggleConnection={toggleConnection}
-                    playTrack={playTrack}
-                    currentTrack={currentTrack}
-                    isPlaying={isPlaying}
-                  />
-                ))}
-              </div>
-            </section>
+            <FoundingArtistCards artists={foundingArtists} gridClass={artistGridClass} />
           )}
           {otherArtists.length > 0 && (
             <section className="space-y-4">
@@ -245,8 +260,6 @@ export default function DiscoverPage() {
                     key={musician.id}
                     musician={musician}
                     isOwn={musician.id === currentUser.id}
-                    connectionStatus={connections[musician.id] || 'none'}
-                    toggleConnection={toggleConnection}
                     playTrack={playTrack}
                     currentTrack={currentTrack}
                     isPlaying={isPlaying}

@@ -2451,6 +2451,268 @@ collaborationPreferences: [
     canCreatePortfolio: true,
     publicAfterApproval: true
   }
+},
+{
+  id: "user-lahari-bhat",
+  name: "Lahari Bhat",
+  slug: "lahari-bhat",
+  stageName: "Lahari Bhat",
+  isVerified: false,
+  headline: "Saraswati Veena Artist | Carnatic Classical Instrumental | Bengaluru",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1797049792/WhatsApp_Image_2026-12-12_at_9.58.26_AM.jpg",
+  coverImage: null,
+
+  primaryRole: "Saraswati Veena Artist",
+  instruments: ["Saraswati Veena"],
+  genres: ["Carnatic Instrumental"],
+
+  openToGigs: true,
+  gigTypes: ["Concerts", "Live Performances"],
+  rate: null,
+
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "Saraswati Veena performer who has performed on various prestigious stages.",
+
+  audioTracks: [],
+
+  videos: [
+    {
+      title: "Featured Performance",
+      platform: "YouTube",
+      url: "https://youtu.be/NYVtRZ1uPPI?si=TUcYjyd6sO2z1UQo"
+    },
+    {
+      title: "YouTube Channel",
+      platform: "YouTube",
+      url: "https://youtube.com/@laharibhat4862"
+    }
+  ],
+
+  skills: [
+    { name: "Saraswati Veena", endorsements: 0 },
+    { name: "Carnatic Instrumental Music", endorsements: 0 },
+    { name: "Live Performance", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [
+    {
+      role: "Saraswati Veena Performer",
+      organization: "Independent Performer",
+      description: "Performs Carnatic instrumental music on the Saraswati Veena at concerts and cultural venues."
+    }
+  ],
+
+  endorsements: [],
+
+  musicalIdentity: "Audience-centric performances.",
+
+  musicalTraining: {
+    yearsOfPractice: 10,
+    numberOfGurus: 1,
+    gurus: [
+      {
+        name: "Vid. Mala Venkatesh",
+        style: "Carnatic"
+      }
+    ],
+    institutions: ["Hamsadhwani kalashale"],
+    style: "Carnatic"
+  },
+
+  achievements: [
+    "Kalakaustuba",
+    "Yavaka Sangha",
+    "Falak World Carnatic Champion in Veena"
+  ],
+
+  notablePerformances: [
+    "Bekal Goushala",
+    "Mantralayam",
+    "Kukke Subramanya",
+    "Udupi Krishna Mutt"
+  ],
+
+  collaborationPreferences: [
+    "Open to concerts",
+    "Open to performances"
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/laharibhat/",
+    youtube: "https://youtube.com/@laharibhat4862",
+    facebook: null,
+    other: []
+  },
+
+  contact: {
+    email: "laharibha@gmail.com",
+    phone: "9036001679",
+    publicDetails: ["phone", "instagram"]
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true
+  }
+},
+{
+  id: "user-hitesh",
+  name: "Hitesh",
+  slug: "hitesh",
+  stageName: "Hitesh",
+  existingPublicProfile: true,
+  isVerified: false,
+  headline: "Carnatic Classical Vocalist | Bengaluru",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796580827/s-hitesh.png",
+  coverImage: null,
+
+  primaryRole: "Carnatic Classical Vocalist",
+  instruments: ["Vocals"],
+  genres: ["Carnatic Classical"],
+
+  openToGigs: true,
+  gigTypes: ["Concerts", "Live Performances", "Musical Collaborations"],
+  audioTracks: [],
+  videos: [],
+  socialLinks: {},
+  contact: { publicDetails: [] }
+},
+{
+  id: "user-varadendra-simha",
+  name: "Varadendra Simha",
+  slug: "varadendra-simha",
+  stageName: "Varadendra Simha",
+  existingPublicProfile: true,
+  isVerified: false,
+  headline: "Carnatic Mridanga Artist | Performer & Teacher",
+  location: "Bengaluru, Karnataka",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1796580865/varadendra.jpg",
+  coverImage: null,
+
+  primaryRole: "Carnatic Percussionist",
+  instruments: ["Mridangam"],
+  genres: ["Carnatic Percussion", "Carnatic Classical"],
+
+  openToGigs: true,
+  gigTypes: ["Performances", "Concerts", "Musical Collaborations", "Teaching"],
+  audioTracks: [],
+  videos: [],
+  socialLinks: {},
+  contact: { publicDetails: [] }
+},
+{
+  id: "user-amogh-patil",
+  name: "Amogh Patil",
+  slug: "amogh-patil",
+  stageName: "Amogh Patil",
+  isVerified: false,
+  headline: "Classically trained singer | Lead vocalist for FITOOR",
+  location: "Bengaluru",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1797169232/amogh_profile_singing_1.jpg",
+  coverImage: null,
+
+  primaryRole: "Vocalist",
+  instruments: ["Vocalist"],
+  genres: ["Bollywood", "Kannada filmy", "Indian Indie"],
+
+  openToGigs: true,
+  gigTypes: ["Live gigs", "Battle of the Bands", "Private events", "Solo and band performances", "Jamming sessions"],
+  rate: null,
+
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "Classically trained singer and lead vocalist for the band FITOOR.",
+  musicalIdentity: "Classically trained singer, Lead vocalist for the band FITOOR",
+  artistStatement: "For me, singing is about more than just performing; it's about sharing the emotions I experience through music with my audience. I want the crowd to feel, connect with, and fall in love with music just as much as I do.",
+
+  audioTracks: [],
+  videos: [],
+  portfolio: [
+    {
+      title: "Instagram Cover",
+      subtitle: "Featured performance",
+      href: "https://www.instagram.com/p/DWDoud3jk3p/"
+    },
+    {
+      title: "FITOOR Band Performance",
+      subtitle: "YouTube",
+      href: "https://www.youtube.com/watch?v=UYRYc2IBwQs"
+    }
+  ],
+
+  skills: [
+    { name: "Vocal Performance", endorsements: 0 },
+    { name: "Carnatic Music", endorsements: 0 },
+    { name: "Live Performance", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [
+    {
+      role: "Lead Vocalist",
+      organization: "FITOOR",
+      description: "Lead vocalist for the band FITOOR."
+    },
+    {
+      role: "Head",
+      organization: "Music Club of PES (MCoP)",
+      description: "Currently serves as the Head of the Music Club of PES."
+    }
+  ],
+
+  endorsements: [],
+
+  musicalTraining: {
+    yearsOfPractice: "11 years of singing; Carnatic trained for 6 years",
+    numberOfGurus: 1,
+    gurus: [
+      {
+        name: "Sri.Venkataraghavan",
+        style: "Carnatic"
+      }
+    ],
+    institutions: ["NAADAHAMSA ACADEMY OF MUSIC"],
+    style: "Carnatic"
+  },
+
+  achievements: [
+    "Crowned Mr. Fresher at PES University through a singing performance.",
+    "Head of the Music Club of PES (MCoP).",
+    "Won multiple school and intercollegiate music competition awards.",
+    "Performed live gigs at various resto-bars, engaging with diverse audiences."
+  ],
+
+  collaborationPreferences: [
+    "Open to live gigs, Battle of the Bands competitions, and private events.",
+    "Available for solo and band performances, collaborations, and casual jamming sessions."
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/amogh_1511/",
+    youtube: null,
+    facebook: null,
+    other: []
+  },
+
+  contact: {
+    email: "amoghppatil15@gmail.com",
+    phone: "9686297126",
+    publicDetails: ["email", "phone", "instagram"]
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: true,
+    publicAfterApproval: true,
+    approved: true
+  }
 }
 ];
 

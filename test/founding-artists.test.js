@@ -20,14 +20,15 @@ import { artistSlug } from '../src/utils/artistSlug.js';
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
 
-test('maps all 26 Cloudinary founding artists to backend user documents', () => {
+test('maps all 28 Cloudinary founding artists to backend user documents', () => {
+  assert.equal(INITIAL_MUSICIANS.length, 30);
   const users = buildFoundingArtistDocuments();
 
-  assert.equal(users.length, 26);
-  assert.equal(new Set(users.map((user) => user._id)).size, 26);
-  assert.equal(new Set(users.map((user) => user.firebaseUid)).size, 26);
-  assert.equal(new Set(users.map((user) => user.email)).size, 26);
-  assert.equal(new Set(users.map((user) => user.username)).size, 26);
+  assert.equal(users.length, 28);
+  assert.equal(new Set(users.map((user) => user._id)).size, 28);
+  assert.equal(new Set(users.map((user) => user.firebaseUid)).size, 28);
+  assert.equal(new Set(users.map((user) => user.email)).size, 28);
+  assert.equal(new Set(users.map((user) => user.username)).size, 28);
 
   for (const user of users) {
     assert.match(user._id, /^mockdata:/);
@@ -36,8 +37,8 @@ test('maps all 26 Cloudinary founding artists to backend user documents', () => 
     assert.equal(user.photoUrl.startsWith('https://res.cloudinary.com/'), true);
     assert.ok(user.createdAt instanceof Date);
     assert.ok(user.updatedAt instanceof Date);
-    assert.equal('portfolioCreationConsent' in user.profileData, false);
-    assert.equal('portfolioVisibility' in user.profileData, false);
+    assert.equal('portfolioCreationConsent' in user.profileData, user.username === 'amogh-patil');
+    assert.equal('portfolioVisibility' in user.profileData, user.username === 'amogh-patil');
     assert.equal('portfolioConsent' in user.profileData, false);
   }
 
@@ -47,6 +48,41 @@ test('maps all 26 Cloudinary founding artists to backend user documents', () => 
   const sanmati = users.find((user) => user.name === 'Sanmati');
   assert.equal(sanmati.photoUrl.endsWith('icc_2025_2.jpg'), true);
   assert.equal(sanmati.photoUrl, sanmati.photoUrl.trim());
+});
+
+test('includes the two existing public profiles in the 30-person founding roster', () => {
+  const hitesh = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-hitesh');
+  const varadendra = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-varadendra-simha');
+
+  assert.equal(hitesh.name, 'Hitesh');
+  assert.equal(hitesh.existingPublicProfile, true);
+  assert.equal(varadendra.name, 'Varadendra Simha');
+  assert.equal(varadendra.existingPublicProfile, true);
+  assert.equal(buildFoundingArtistDocuments().some((artist) =>
+    ['hitesh', 'varadendra-simha'].includes(artist.username)
+  ), false);
+});
+
+test('publishes the approved Amogh Patil profile with only consented contact details', () => {
+  const source = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-amogh-patil');
+  assert.ok(source);
+
+  const [document] = mapFoundingArtistProfiles([source]);
+  const artist = toPublicArtist(document);
+
+  assert.equal(document.username, 'amogh-patil');
+  assert.equal(artist.name, 'Amogh Patil');
+  assert.equal(artist.location, 'Bengaluru');
+  assert.deepEqual(artist.contact, {
+    publicDetails: ['email', 'phone', 'instagram'],
+    email: 'amoghppatil15@gmail.com',
+    phone: '9686297126'
+  });
+  assert.deepEqual(artist.socialLinks, {
+    instagram: 'https://www.instagram.com/amogh_1511/'
+  });
+  assert.equal(artist.portfolio[0].href, 'https://www.instagram.com/p/DWDoud3jk3p/');
+  assert.equal(artist.portfolio[1].href, 'https://www.youtube.com/watch?v=UYRYc2IBwQs');
 });
 
 test('keeps only explicitly permitted contact and social values in profileData', () => {
@@ -147,7 +183,7 @@ test('dry-run reports its plan without inserting or updating users', async () =>
   };
 
   const result = await runFoundingArtistMigration(users, usersToImport, { dryRun: true });
-  assert.equal(result.plan.length, 26);
+  assert.equal(result.plan.length, 28);
   assert.ok(result.plan.every((item) => item.action === 'insert'));
   assert.equal(inserted, 0);
 });
@@ -181,6 +217,26 @@ test('publishes approved profiles only when explicitly requested', async () => {
   assert.equal(result.published, 1);
   assert.equal(publicInsertions[0].profileData.portfolioCreationConsent, true);
   assert.equal(publicInsertions[0].profileData.portfolioVisibility, 'public');
+});
+
+test('publishes a profile with recorded individual approval without batch publication', async () => {
+  const source = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-amogh-patil');
+  const [user] = mapFoundingArtistProfiles([source]);
+  const inserted = [];
+  const users = {
+    find() {
+      return { toArray: async () => [] };
+    },
+    async insertOne(document) {
+      inserted.push(document);
+    }
+  };
+
+  const result = await runFoundingArtistMigration(users, [user]);
+
+  assert.equal(result.published, 1);
+  assert.equal(inserted[0].profileData.portfolioCreationConsent, true);
+  assert.equal(inserted[0].profileData.portfolioVisibility, 'public');
 });
 
 test('publishes only verified existing profiles and reports publication in dry-run', async () => {
@@ -398,12 +454,16 @@ test('requires explicit publication consent and queries by canonical username', 
 
 test('builds profile links from the canonical username for all founding artists', () => {
   const artists = buildFoundingArtistDocuments();
-  assert.equal(artists.length, 26);
-  assert.equal(new Set(artists.map(artist => artist.username)).size, 26);
+  const importableProfiles = INITIAL_MUSICIANS.filter(artist =>
+    artist.existingPublicProfile !== true
+  );
+  assert.equal(artists.length, 28);
+  assert.equal(artists.length, importableProfiles.length);
+  assert.equal(new Set(artists.map(artist => artist.username)).size, 28);
   for (let index = 0; index < artists.length; index += 1) {
     const artist = artists[index];
-    assert.equal(artistSlug(INITIAL_MUSICIANS[index]), artist.username);
-    assert.equal(isPublicArtist(artist), false);
+    assert.equal(artistSlug(importableProfiles[index]), artist.username);
+    assert.equal(isPublicArtist(artist), artist.username === 'amogh-patil');
     const publishedRecord = {
       ...artist,
       profileData: {

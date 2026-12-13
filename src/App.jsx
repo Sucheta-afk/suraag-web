@@ -10,7 +10,7 @@ import GigModal from './components/GigModal';
 import ApplyGigModal from './components/ApplyGigModal';
 import InviteCollabModal from './components/InviteCollabModal';
 
-import DiscoverPage from './pages/DiscoverPage';
+import DiscoverPage, { FoundingArtistCards } from './pages/DiscoverPage';
 import GigsPage from './pages/GigsPage';
 import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
@@ -62,14 +62,12 @@ function MainLayout() {
 
         {/* Dynamic Page Content */}
         <div
-          className={`flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6 ${
-            activeTab === 'feed' ? 'flex items-center justify-center' : ''
-          }`}
+          className="flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6"
         >
           {activeTab === 'feed' ? (
-            <h1 className="text-center font-serif text-5xl font-bold text-[#6F4E37] sm:text-6xl md:text-7xl">
-              Launching Soon!
-            </h1>
+            <div className="py-4">
+              <FoundingArtistCards />
+            </div>
           ) : (
             /* Discover page */
             <div className="py-4">
