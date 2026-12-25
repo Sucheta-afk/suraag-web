@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { INITIAL_MUSICIANS } from '../src/data/mockData.js';
 import {
   buildFoundingArtistDocuments,
+  isCloudinaryAvatar,
   mapFoundingArtistProfiles,
   planFoundingArtistMigration,
   runFoundingArtistMigration
@@ -17,11 +18,16 @@ import {
 } from '../src/server/publicArtist.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 import { artistSlug } from '../src/utils/artistSlug.js';
+import { findApprovedLocalArtist } from '../src/utils/localArtistProfile.js';
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
-import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
+import publicArtistHandler from '../api/public/artists/[slug].js';
+import {
+  buildArtistPreviewHtml,
+  websiteBaseUrl
+} from '../api/profile-preview.js';
 
 test('maps all 28 Cloudinary founding artists to backend user documents', () => {
-  assert.equal(INITIAL_MUSICIANS.length, 30);
+  assert.equal(INITIAL_MUSICIANS.length, 31);
   const users = buildFoundingArtistDocuments();
 
   assert.equal(users.length, 28);
@@ -48,6 +54,21 @@ test('maps all 28 Cloudinary founding artists to backend user documents', () => 
   const sanmati = users.find((user) => user.name === 'Sanmati');
   assert.equal(sanmati.photoUrl.endsWith('icc_2025_2.jpg'), true);
   assert.equal(sanmati.photoUrl, sanmati.photoUrl.trim());
+
+  const jayanti = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-jayanti-jayaraman');
+  assert.equal(jayanti.name, 'Jayanti Jayaram');
+  assert.equal(jayanti.location, 'Bengaluru');
+  assert.equal(jayanti.avatar, 'https://res.cloudinary.com/is5e91d6/image/upload/v1798219116/B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1.png');
+  assert.deepEqual(jayanti.contact.publicDetails, ['instagram', 'youtube']);
+  assert.equal(jayanti.contact.email, undefined);
+  assert.equal(jayanti.contact.phone, undefined);
+  assert.equal(jayanti.portfolioConsent.canCreatePortfolio, true);
+  assert.equal(jayanti.portfolioConsent.publicAfterApproval, true);
+  assert.equal(jayanti.portfolioConsent.approved, true);
+  assert.equal(findApprovedLocalArtist('jayanti-jayaram').name, 'Jayanti Jayaram');
+  assert.equal(findApprovedLocalArtist('unknown-artist'), null);
+  assert.equal(users.some((user) => user.name === 'Jayanti Jayaram'), false);
+  assert.equal(jayanti.foundingArtist, false);
 });
 
 test('includes the two existing public profiles in the 30-person founding roster', () => {
@@ -83,6 +104,45 @@ test('publishes the approved Amogh Patil profile with only consented contact det
   });
   assert.equal(artist.portfolio[0].href, 'https://www.instagram.com/p/DWDoud3jk3p/');
   assert.equal(artist.portfolio[1].href, 'https://www.youtube.com/watch?v=UYRYc2IBwQs');
+});
+
+test('serves an approved non-founding artist preview from the local profile', () => {
+  const artist = findApprovedLocalArtist('jayanti-jayaram');
+  const html = buildArtistPreviewHtml(artist, 'https://suraag.example');
+
+  assert.match(html, /https:\/\/suraag\.example\/jayanti-jayaram/);
+  assert.match(html, /Jayanti Jayaram \| Suraag/);
+  assert.match(html, /B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1\.png/);
+  assert.doesNotMatch(html, /jayantiveenatcr@gmail\.com|9619781956/);
+});
+
+test('public artist API serves Jayanti by slug without a MongoDB profile record', async () => {
+  const response = {
+    headers: {},
+    setHeader(name, value) {
+      this.headers[name] = value;
+    },
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(body) {
+      this.body = body;
+      return this;
+    }
+  };
+
+  await publicArtistHandler({
+    method: 'GET',
+    query: { slug: 'jayanti-jayaram' }
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.username, 'jayanti-jayaram');
+  assert.equal(response.body.name, 'Jayanti Jayaram');
+  assert.deepEqual(response.body.contact.publicDetails, ['instagram', 'youtube']);
+  assert.equal('email' in response.body.contact, false);
+  assert.equal('phone' in response.body.contact, false);
 });
 
 test('keeps only explicitly permitted contact and social values in profileData', () => {
@@ -455,7 +515,9 @@ test('requires explicit publication consent and queries by canonical username', 
 test('builds profile links from the canonical username for all founding artists', () => {
   const artists = buildFoundingArtistDocuments();
   const importableProfiles = INITIAL_MUSICIANS.filter(artist =>
-    artist.existingPublicProfile !== true
+    artist.existingPublicProfile !== true &&
+    artist.foundingArtist !== false &&
+    isCloudinaryAvatar(artist.avatar)
   );
   assert.equal(artists.length, 28);
   assert.equal(artists.length, importableProfiles.length);

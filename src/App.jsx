@@ -10,12 +10,13 @@ import GigModal from './components/GigModal';
 import ApplyGigModal from './components/ApplyGigModal';
 import InviteCollabModal from './components/InviteCollabModal';
 
-import DiscoverPage, { FoundingArtistCards } from './pages/DiscoverPage';
+import DiscoverPage from './pages/DiscoverPage';
 import GigsPage from './pages/GigsPage';
 import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
 import NotificationsPage from './pages/NotificationsPage';
 import PublicArtistPage from './pages/PublicArtistPage';
+import { findApprovedLocalArtist } from './utils/localArtistProfile';
 
 import { CheckCircle, Info } from 'lucide-react';
 
@@ -62,12 +63,14 @@ function MainLayout() {
 
         {/* Dynamic Page Content */}
         <div
-          className="flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6"
+          className={`flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6 ${
+            activeTab === 'feed' ? 'flex items-center justify-center' : ''
+          }`}
         >
           {activeTab === 'feed' ? (
-            <div className="py-4">
-              <FoundingArtistCards />
-            </div>
+            <h1 className="text-center font-serif text-5xl font-bold text-[#6F4E37] sm:text-6xl md:text-7xl">
+              Launching Soon!
+            </h1>
           ) : (
             /* Discover page */
             <div className="py-4">
@@ -112,6 +115,28 @@ function PublicArtistRoute({ slug }) {
     setNotFound(false);
 
     async function loadArtist() {
+      const localProfile = findApprovedLocalArtist(slug);
+      if (localProfile) {
+        const publicDetails = localProfile.contact?.publicDetails || [];
+        if (active) {
+          setArtist({
+            ...localProfile,
+            contact: {
+              publicDetails: [...publicDetails],
+              email: publicDetails.includes('email') ? localProfile.contact?.email : undefined,
+              phone: publicDetails.includes('phone') ? localProfile.contact?.phone : undefined,
+              whatsapp: publicDetails.includes('whatsapp') ? localProfile.contact?.whatsapp : undefined
+            },
+            socialLinks: Object.fromEntries(
+              Object.entries(localProfile.socialLinks || {}).filter(([key]) =>
+                publicDetails.includes(key)
+              )
+            )
+          });
+        }
+        return;
+      }
+
       try {
         const response = await fetch(`/api/public/artists/${encodeURIComponent(slug)}`, {
           headers: { Accept: 'application/json' },
