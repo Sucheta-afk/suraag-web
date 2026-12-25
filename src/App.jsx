@@ -16,8 +16,7 @@ import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
 import NotificationsPage from './pages/NotificationsPage';
 import PublicArtistPage from './pages/PublicArtistPage';
-import { INITIAL_MUSICIANS } from './data/mockData';
-import { artistSlug } from './utils/artistSlug';
+import { findApprovedLocalArtist } from './utils/localArtistProfile';
 
 import { CheckCircle, Info } from 'lucide-react';
 
@@ -116,15 +115,12 @@ function PublicArtistRoute({ slug }) {
     setNotFound(false);
 
     async function loadArtist() {
-      const localProfile = INITIAL_MUSICIANS.find(
-        (musician) => musician.foundingArtist === false && artistSlug(musician) === slug
-      );
+      const localProfile = findApprovedLocalArtist(slug);
       if (localProfile) {
         const publicDetails = localProfile.contact?.publicDetails || [];
         if (active) {
           setArtist({
             ...localProfile,
-            username: artistSlug(localProfile),
             contact: {
               publicDetails: [...publicDetails],
               email: publicDetails.includes('email') ? localProfile.contact?.email : undefined,

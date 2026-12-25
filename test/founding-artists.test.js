@@ -18,10 +18,11 @@ import {
 } from '../src/server/publicArtist.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 import { artistSlug } from '../src/utils/artistSlug.js';
+import { findApprovedLocalArtist } from '../src/utils/localArtistProfile.js';
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
+import publicArtistHandler from '../api/public/artists/[slug].js';
 import {
   buildArtistPreviewHtml,
-  findApprovedLocalArtist,
   websiteBaseUrl
 } from '../api/profile-preview.js';
 
@@ -113,6 +114,35 @@ test('serves an approved non-founding artist preview from the local profile', ()
   assert.match(html, /Jayanti Jayaram \| Suraag/);
   assert.match(html, /B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1\.png/);
   assert.doesNotMatch(html, /jayantiveenatcr@gmail\.com|9619781956/);
+});
+
+test('public artist API serves Jayanti by slug without a MongoDB profile record', async () => {
+  const response = {
+    headers: {},
+    setHeader(name, value) {
+      this.headers[name] = value;
+    },
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(body) {
+      this.body = body;
+      return this;
+    }
+  };
+
+  await publicArtistHandler({
+    method: 'GET',
+    query: { slug: 'jayanti-jayaram' }
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.username, 'jayanti-jayaram');
+  assert.equal(response.body.name, 'Jayanti Jayaram');
+  assert.deepEqual(response.body.contact.publicDetails, ['instagram', 'youtube']);
+  assert.equal('email' in response.body.contact, false);
+  assert.equal('phone' in response.body.contact, false);
 });
 
 test('keeps only explicitly permitted contact and social values in profileData', () => {

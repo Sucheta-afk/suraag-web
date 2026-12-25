@@ -1,19 +1,6 @@
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
-import { artistSlug } from '../src/utils/artistSlug.js';
-import { INITIAL_MUSICIANS } from '../src/data/mockData.js';
-
-export function findApprovedLocalArtist(username) {
-  const profile = INITIAL_MUSICIANS.find((artist) =>
-    artist.foundingArtist === false &&
-    artistSlug(artist) === username &&
-    artist.portfolioConsent?.canCreatePortfolio === true &&
-    artist.portfolioConsent?.publicAfterApproval === true &&
-    artist.portfolioConsent?.approved === true
-  );
-
-  return profile ? { ...profile, username: artistSlug(profile) } : null;
-}
+import { findApprovedLocalArtist } from '../src/utils/localArtistProfile.js';
 
 function escapeHtml(value) {
   return String(value || '')
