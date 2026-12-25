@@ -19,7 +19,11 @@ import {
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
 import { artistSlug } from '../src/utils/artistSlug.js';
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
-import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
+import {
+  buildArtistPreviewHtml,
+  findApprovedLocalArtist,
+  websiteBaseUrl
+} from '../api/profile-preview.js';
 
 test('maps all 28 Cloudinary founding artists to backend user documents', () => {
   assert.equal(INITIAL_MUSICIANS.length, 31);
@@ -54,9 +58,14 @@ test('maps all 28 Cloudinary founding artists to backend user documents', () => 
   assert.equal(jayanti.name, 'Jayanti Jayaram');
   assert.equal(jayanti.location, 'Bengaluru');
   assert.equal(jayanti.avatar, 'https://res.cloudinary.com/is5e91d6/image/upload/v1798219116/B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1.png');
-  assert.deepEqual(jayanti.contact.publicDetails, []);
-  assert.equal(jayanti.portfolioConsent.canCreatePortfolio, false);
-  assert.equal(jayanti.portfolioConsent.publicAfterApproval, false);
+  assert.deepEqual(jayanti.contact.publicDetails, ['instagram', 'youtube']);
+  assert.equal(jayanti.contact.email, undefined);
+  assert.equal(jayanti.contact.phone, undefined);
+  assert.equal(jayanti.portfolioConsent.canCreatePortfolio, true);
+  assert.equal(jayanti.portfolioConsent.publicAfterApproval, true);
+  assert.equal(jayanti.portfolioConsent.approved, true);
+  assert.equal(findApprovedLocalArtist('jayanti-jayaram').name, 'Jayanti Jayaram');
+  assert.equal(findApprovedLocalArtist('unknown-artist'), null);
   assert.equal(users.some((user) => user.name === 'Jayanti Jayaram'), false);
   assert.equal(jayanti.foundingArtist, false);
 });
@@ -94,6 +103,16 @@ test('publishes the approved Amogh Patil profile with only consented contact det
   });
   assert.equal(artist.portfolio[0].href, 'https://www.instagram.com/p/DWDoud3jk3p/');
   assert.equal(artist.portfolio[1].href, 'https://www.youtube.com/watch?v=UYRYc2IBwQs');
+});
+
+test('serves an approved non-founding artist preview from the local profile', () => {
+  const artist = findApprovedLocalArtist('jayanti-jayaram');
+  const html = buildArtistPreviewHtml(artist, 'https://suraag.example');
+
+  assert.match(html, /https:\/\/suraag\.example\/jayanti-jayaram/);
+  assert.match(html, /Jayanti Jayaram \| Suraag/);
+  assert.match(html, /B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1\.png/);
+  assert.doesNotMatch(html, /jayantiveenatcr@gmail\.com|9619781956/);
 });
 
 test('keeps only explicitly permitted contact and social values in profileData', () => {

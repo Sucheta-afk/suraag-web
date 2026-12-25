@@ -10,7 +10,7 @@ import GigModal from './components/GigModal';
 import ApplyGigModal from './components/ApplyGigModal';
 import InviteCollabModal from './components/InviteCollabModal';
 
-import DiscoverPage, { FoundingArtistCards } from './pages/DiscoverPage';
+import DiscoverPage from './pages/DiscoverPage';
 import GigsPage from './pages/GigsPage';
 import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
@@ -64,12 +64,14 @@ function MainLayout() {
 
         {/* Dynamic Page Content */}
         <div
-          className="flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6"
+          className={`flex-1 w-full mx-auto max-w-[1320px] px-4 sm:px-6 ${
+            activeTab === 'feed' ? 'flex items-center justify-center' : ''
+          }`}
         >
           {activeTab === 'feed' ? (
-            <div className="py-4">
-              <FoundingArtistCards />
-            </div>
+            <h1 className="text-center font-serif text-5xl font-bold text-[#6F4E37] sm:text-6xl md:text-7xl">
+              Launching Soon!
+            </h1>
           ) : (
             /* Discover page */
             <div className="py-4">
@@ -114,6 +116,31 @@ function PublicArtistRoute({ slug }) {
     setNotFound(false);
 
     async function loadArtist() {
+      const localProfile = INITIAL_MUSICIANS.find(
+        (musician) => musician.foundingArtist === false && artistSlug(musician) === slug
+      );
+      if (localProfile) {
+        const publicDetails = localProfile.contact?.publicDetails || [];
+        if (active) {
+          setArtist({
+            ...localProfile,
+            username: artistSlug(localProfile),
+            contact: {
+              publicDetails: [...publicDetails],
+              email: publicDetails.includes('email') ? localProfile.contact?.email : undefined,
+              phone: publicDetails.includes('phone') ? localProfile.contact?.phone : undefined,
+              whatsapp: publicDetails.includes('whatsapp') ? localProfile.contact?.whatsapp : undefined
+            },
+            socialLinks: Object.fromEntries(
+              Object.entries(localProfile.socialLinks || {}).filter(([key]) =>
+                publicDetails.includes(key)
+              )
+            )
+          });
+        }
+        return;
+      }
+
       try {
         const response = await fetch(`/api/public/artists/${encodeURIComponent(slug)}`, {
           headers: { Accept: 'application/json' },
@@ -128,34 +155,6 @@ function PublicArtistRoute({ slug }) {
 
         const result = await response.json();
         if (response.status === 404) {
-          const localArtist = INITIAL_MUSICIANS.find(
-            (musician) => artistSlug(musician) === slug
-          );
-          if (active && localArtist) {
-            setArtist({
-              ...localArtist,
-              username: artistSlug(localArtist),
-              contact: {
-                publicDetails: [...(localArtist.contact?.publicDetails || [])],
-                email: localArtist.contact?.publicDetails?.includes('email')
-                  ? localArtist.contact.email
-                  : undefined,
-                phone: localArtist.contact?.publicDetails?.includes('phone')
-                  ? localArtist.contact.phone
-                  : undefined,
-                whatsapp: localArtist.contact?.publicDetails?.includes('whatsapp')
-                  ? localArtist.contact.whatsapp
-                  : undefined
-              },
-              socialLinks: Object.fromEntries(
-                Object.entries(localArtist.socialLinks || {}).filter(([key, value]) => {
-                  if (!localArtist.contact?.publicDetails?.includes(key)) return false;
-                  return typeof value === 'string' || Array.isArray(value);
-                })
-              )
-            });
-            return;
-          }
           if (active) setNotFound(true);
           return;
         }

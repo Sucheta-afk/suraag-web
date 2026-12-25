@@ -2812,14 +2812,13 @@ collaborationPreferences: [
   },
 
   contact: {
-    email: "jayantiveenatcr@gmail.com",
-    phone: "9619781956",
-    publicDetails: []
+    publicDetails: ["instagram", "youtube"]
   },
 
   portfolioConsent: {
-    canCreatePortfolio: false,
-    publicAfterApproval: false
+    canCreatePortfolio: true,
+    publicAfterApproval: true,
+    approved: true
   }
 }
 ];

@@ -1,5 +1,19 @@
 import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { artistProfileUrl } from '../src/utils/artistProfileUrl.js';
+import { artistSlug } from '../src/utils/artistSlug.js';
+import { INITIAL_MUSICIANS } from '../src/data/mockData.js';
+
+export function findApprovedLocalArtist(username) {
+  const profile = INITIAL_MUSICIANS.find((artist) =>
+    artist.foundingArtist === false &&
+    artistSlug(artist) === username &&
+    artist.portfolioConsent?.canCreatePortfolio === true &&
+    artist.portfolioConsent?.publicAfterApproval === true &&
+    artist.portfolioConsent?.approved === true
+  );
+
+  return profile ? { ...profile, username: artistSlug(profile) } : null;
+}
 
 function escapeHtml(value) {
   return String(value || '')
@@ -87,12 +101,21 @@ export default async function handler(request, response) {
     return sendUnavailable(response, 404, 'Artist profile not found');
   }
 
+  const localArtist = findApprovedLocalArtist(username);
   try {
     const result = await fetchPublicArtist(username);
     if (result.status === 404) {
+      if (localArtist) {
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return response.status(200).send(buildArtistPreviewHtml(localArtist, websiteBaseUrl(request)));
+      }
       return sendUnavailable(response, 404, 'Artist profile not found or not published');
     }
     if (result.status < 200 || result.status >= 300) {
+      if (localArtist) {
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return response.status(200).send(buildArtistPreviewHtml(localArtist, websiteBaseUrl(request)));
+      }
       return sendUnavailable(response, result.status >= 500 ? 503 : result.status, 'Artist profile is temporarily unavailable');
     }
     const artist = result.body;
@@ -100,6 +123,10 @@ export default async function handler(request, response) {
     return response.status(200).send(buildArtistPreviewHtml(artist, websiteBaseUrl(request)));
   } catch (error) {
     console.error('Unable to fetch public artist preview from MongoDB:', error);
+    if (localArtist) {
+      response.setHeader('Content-Type', 'text/html; charset=utf-8');
+      return response.status(200).send(buildArtistPreviewHtml(localArtist, websiteBaseUrl(request)));
+    }
     return sendUnavailable(response, 503, 'Artist profile is temporarily unavailable');
   }
 }
