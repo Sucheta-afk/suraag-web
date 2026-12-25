@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { INITIAL_MUSICIANS } from '../src/data/mockData.js';
 import {
   buildFoundingArtistDocuments,
+  isCloudinaryAvatar,
   mapFoundingArtistProfiles,
   planFoundingArtistMigration,
   runFoundingArtistMigration
@@ -21,7 +22,7 @@ import { fetchPublicArtist } from '../src/server/publicArtistService.js';
 import { buildArtistPreviewHtml, websiteBaseUrl } from '../api/profile-preview.js';
 
 test('maps all 28 Cloudinary founding artists to backend user documents', () => {
-  assert.equal(INITIAL_MUSICIANS.length, 30);
+  assert.equal(INITIAL_MUSICIANS.length, 31);
   const users = buildFoundingArtistDocuments();
 
   assert.equal(users.length, 28);
@@ -48,6 +49,16 @@ test('maps all 28 Cloudinary founding artists to backend user documents', () => 
   const sanmati = users.find((user) => user.name === 'Sanmati');
   assert.equal(sanmati.photoUrl.endsWith('icc_2025_2.jpg'), true);
   assert.equal(sanmati.photoUrl, sanmati.photoUrl.trim());
+
+  const jayanti = INITIAL_MUSICIANS.find((artist) => artist.id === 'user-jayanti-jayaraman');
+  assert.equal(jayanti.name, 'Jayanti Jayaram');
+  assert.equal(jayanti.location, 'Bengaluru');
+  assert.equal(jayanti.avatar, 'https://res.cloudinary.com/is5e91d6/image/upload/v1798219116/B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1.png');
+  assert.deepEqual(jayanti.contact.publicDetails, []);
+  assert.equal(jayanti.portfolioConsent.canCreatePortfolio, false);
+  assert.equal(jayanti.portfolioConsent.publicAfterApproval, false);
+  assert.equal(users.some((user) => user.name === 'Jayanti Jayaram'), false);
+  assert.equal(jayanti.foundingArtist, false);
 });
 
 test('includes the two existing public profiles in the 30-person founding roster', () => {
@@ -455,7 +466,9 @@ test('requires explicit publication consent and queries by canonical username', 
 test('builds profile links from the canonical username for all founding artists', () => {
   const artists = buildFoundingArtistDocuments();
   const importableProfiles = INITIAL_MUSICIANS.filter(artist =>
-    artist.existingPublicProfile !== true
+    artist.existingPublicProfile !== true &&
+    artist.foundingArtist !== false &&
+    isCloudinaryAvatar(artist.avatar)
   );
   assert.equal(artists.length, 28);
   assert.equal(artists.length, importableProfiles.length);

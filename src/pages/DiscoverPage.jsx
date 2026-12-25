@@ -144,6 +144,7 @@ export function FoundingArtistCards({ artists, gridClass }) {
   } = useApp();
   const currentProfiles = new Map(musicians.map(musician => [musician.id, musician]));
   const foundingArtists = artists || INITIAL_MUSICIANS
+    .filter(musician => musician.foundingArtist !== false)
     .slice(0, FOUNDING_ARTIST_LIMIT)
     .map(musician => currentProfiles.get(musician.id) || musician);
 
@@ -198,7 +199,12 @@ export default function DiscoverPage() {
 
     return searchTerms.every(term => searchableText.includes(term));
   });
-  const foundingArtistIds = new Set(musicians.slice(0, FOUNDING_ARTIST_LIMIT).map(musician => musician.id));
+  const foundingArtistIds = new Set(
+    musicians
+      .filter(musician => musician.foundingArtist !== false)
+      .slice(0, FOUNDING_ARTIST_LIMIT)
+      .map(musician => musician.id)
+  );
   const foundingArtists = filteredMusicians.filter(musician => foundingArtistIds.has(musician.id));
   const otherArtists = filteredMusicians.filter(musician => !foundingArtistIds.has(musician.id));
   const artistGridClass = `grid gap-5 ${viewMode === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`;

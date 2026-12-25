@@ -16,6 +16,8 @@ import NetworkPage from './pages/NetworkPage';
 import MessagesPage from './pages/MessagesPage';
 import NotificationsPage from './pages/NotificationsPage';
 import PublicArtistPage from './pages/PublicArtistPage';
+import { INITIAL_MUSICIANS } from './data/mockData';
+import { artistSlug } from './utils/artistSlug';
 
 import { CheckCircle, Info } from 'lucide-react';
 
@@ -126,6 +128,34 @@ function PublicArtistRoute({ slug }) {
 
         const result = await response.json();
         if (response.status === 404) {
+          const localArtist = INITIAL_MUSICIANS.find(
+            (musician) => artistSlug(musician) === slug
+          );
+          if (active && localArtist) {
+            setArtist({
+              ...localArtist,
+              username: artistSlug(localArtist),
+              contact: {
+                publicDetails: [...(localArtist.contact?.publicDetails || [])],
+                email: localArtist.contact?.publicDetails?.includes('email')
+                  ? localArtist.contact.email
+                  : undefined,
+                phone: localArtist.contact?.publicDetails?.includes('phone')
+                  ? localArtist.contact.phone
+                  : undefined,
+                whatsapp: localArtist.contact?.publicDetails?.includes('whatsapp')
+                  ? localArtist.contact.whatsapp
+                  : undefined
+              },
+              socialLinks: Object.fromEntries(
+                Object.entries(localArtist.socialLinks || {}).filter(([key, value]) => {
+                  if (!localArtist.contact?.publicDetails?.includes(key)) return false;
+                  return typeof value === 'string' || Array.isArray(value);
+                })
+              )
+            });
+            return;
+          }
           if (active) setNotFound(true);
           return;
         }

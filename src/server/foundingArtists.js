@@ -183,7 +183,9 @@ export function mapFoundingArtistProfiles(profiles) {
 
 export function buildFoundingArtistDocuments(sourceProfiles = INITIAL_MUSICIANS) {
   const candidates = sourceProfiles.filter((profile) =>
-    profile?.existingPublicProfile !== true && isCloudinaryAvatar(profile?.avatar)
+    profile?.existingPublicProfile !== true &&
+    profile?.foundingArtist !== false &&
+    isCloudinaryAvatar(profile?.avatar)
   );
   if (candidates.length !== 28) {
     throw new Error(`Expected exactly 28 Cloudinary founding artists; found ${candidates.length}`);

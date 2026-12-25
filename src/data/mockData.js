@@ -2713,6 +2713,114 @@ collaborationPreferences: [
     publicAfterApproval: true,
     approved: true
   }
+},
+{
+  id: "user-jayanti-jayaraman",
+  name: "Jayanti Jayaram",
+  slug: "jayanti-jayaram",
+  stageName: "Jayanti Jayaram",
+  foundingArtist: false,
+  isVerified: false,
+  headline: "Carnatic Veena Artiste | Gayaki Style",
+  location: "Bengaluru",
+  avatar: "https://res.cloudinary.com/is5e91d6/image/upload/v1798219116/B7BFCBD3-9FF3-422F-AFD4-B76ADAB454E1.png",
+  coverImage: null,
+
+  primaryRole: "Carnatic Veena Artiste",
+  instruments: ["Veena"],
+  genres: ["Carnatic"],
+
+  openToGigs: true,
+  gigTypes: [
+    "Concerts",
+    "Music Collaborations",
+    "Teaching",
+    "Lecture Demonstrations"
+  ],
+  rate: null,
+
+  connectionsCount: 0,
+  profileViews: 0,
+  playsCount: 0,
+
+  bio: "Veena artiste blending modern and Gayaki style.",
+
+  audioTracks: [],
+  videos: [
+    {
+      title: "Featured Performance",
+      platform: "YouTube",
+      url: "https://youtu.be/4XOouiT_azg?si=Vtqiqs2DmMDIgxmb"
+    },
+    {
+      title: "Featured Performance",
+      platform: "YouTube",
+      url: "https://youtu.be/Z2fWPaQtaTs?si=LzjavHRH2R2caXWj"
+    }
+  ],
+
+  skills: [
+    { name: "Veena", endorsements: 0 },
+    { name: "Traditional Gayaki Style Technique", endorsements: 0 },
+    { name: "Carnatic Music", endorsements: 0 },
+    { name: "Music Teaching", endorsements: 0 },
+    { name: "Lecture Demonstration", endorsements: 0 }
+  ],
+
+  gear: [],
+  experiences: [],
+  endorsements: [],
+
+  musicalIdentity: "Traditional Gayaki style technique.",
+
+  musicalTraining: {
+    yearsOfPractice: 30,
+    numberOfGurus: 1,
+    gurus: [
+      {
+        name: "A Ananthapadmanabhan",
+        style: "Carnatic"
+      }
+    ],
+    institutions: [],
+    style: "Carnatic"
+  },
+
+  achievements: [
+    "Graded artist of All India Radio",
+    "Winner of university and state youth festivals",
+    "Performed on many stages"
+  ],
+
+  notablePerformances: [
+    "https://youtu.be/4XOouiT_azg?si=Vtqiqs2DmMDIgxmb",
+    "https://youtu.be/Z2fWPaQtaTs?si=LzjavHRH2R2caXWj"
+  ],
+
+  collaborationPreferences: [
+    "Open to collaborations",
+    "Open to teaching",
+    "Open to lecture demonstrations",
+    "Open to concerts"
+  ],
+
+  socialLinks: {
+    instagram: "https://www.instagram.com/jayitahari",
+    youtube: "https://www.youtube.com/@myveenasings",
+    facebook: null,
+    other: []
+  },
+
+  contact: {
+    email: "jayantiveenatcr@gmail.com",
+    phone: "9619781956",
+    publicDetails: []
+  },
+
+  portfolioConsent: {
+    canCreatePortfolio: false,
+    publicAfterApproval: false
+  }
 }
 ];
 
