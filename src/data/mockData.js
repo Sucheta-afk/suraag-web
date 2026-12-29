@@ -2727,16 +2727,11 @@ collaborationPreferences: [
   coverImage: null,
 
   primaryRole: "Carnatic Veena Artiste",
-  instruments: ["Veena"],
-  genres: ["Carnatic"],
+  instruments: ["Carnatic - Saraswati Veena"],
+  genres: ["Carnatic - Saraswati Veena", "Teaching (Veena)", "Concerts", "Collaborations", "Lecture Demonstrations"],
 
   openToGigs: true,
-  gigTypes: [
-    "Concerts",
-    "Music Collaborations",
-    "Teaching",
-    "Lecture Demonstrations"
-  ],
+  gigTypes: ["Teaching (Veena)", "Concerts", "Collaborations", "Lecture Demonstrations"],
   rate: null,
 
   connectionsCount: 0,
@@ -2760,11 +2755,10 @@ collaborationPreferences: [
   ],
 
   skills: [
-    { name: "Veena", endorsements: 0 },
-    { name: "Traditional Gayaki Style Technique", endorsements: 0 },
-    { name: "Carnatic Music", endorsements: 0 },
-    { name: "Music Teaching", endorsements: 0 },
-    { name: "Lecture Demonstration", endorsements: 0 }
+    { name: "Teaching (Veena)", endorsements: 0 },
+    { name: "Concerts", endorsements: 0 },
+    { name: "Collaborations", endorsements: 0 },
+    { name: "Lecture Demonstrations", endorsements: 0 }
   ],
 
   gear: [],
@@ -2798,10 +2792,10 @@ collaborationPreferences: [
   ],
 
   collaborationPreferences: [
-    "Open to collaborations",
-    "Open to teaching",
-    "Open to lecture demonstrations",
-    "Open to concerts"
+    "Teaching (Veena)",
+    "Concerts",
+    "Collaborations",
+    "Lecture Demonstrations"
   ],
 
   socialLinks: {
